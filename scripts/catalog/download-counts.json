@@ -56,7 +56,7 @@
   },
   "com.koolcenter.fastnet": {
     "assets": {
-      "amd64_nasync_com.koolcenter.fastnet_0.8.10.0009.upk": 3,
+      "amd64_nasync_com.koolcenter.fastnet_0.8.10.0009.upk": 5,
       "amd64_nasync_com.koolcenter.fastnet_0.8.9.0008.upk": 14,
       "arm64_nasync_com.koolcenter.fastnet_0.8.10.0009.upk": 3,
       "arm64_nasync_com.koolcenter.fastnet_0.8.9.0008.upk": 8
@@ -84,7 +84,9 @@
   "com.metatube.server": {
     "assets": {
       "amd64_nasync_com.metatube.server_1.4.0.0003.upk": 5,
-      "arm64_nasync_com.metatube.server_1.4.0.0003.upk": 4
+      "amd64_nasync_com.metatube.server_1.4.1.0004.upk": 0,
+      "arm64_nasync_com.metatube.server_1.4.0.0003.upk": 4,
+      "arm64_nasync_com.metatube.server_1.4.1.0004.upk": 0
     },
     "baseline": 0
   },
@@ -179,9 +181,9 @@
   },
   "com.personal.deenmusic": {
     "assets": {
-      "amd64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 2,
+      "amd64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 3,
       "amd64_nasync_com.personal.deenmusic_0.7.8.0014.upk": 27,
-      "arm64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 3,
+      "arm64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 4,
       "arm64_nasync_com.personal.deenmusic_0.7.8.0014.upk": 14
     },
     "baseline": 0
@@ -257,7 +259,7 @@
   },
   "com.personal.liteparser": {
     "assets": {
-      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 42,
+      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 43,
       "arm64_nasync_com.personal.liteparser_0.3.0.0010.upk": 14
     },
     "baseline": 0
@@ -272,7 +274,7 @@
   "com.personal.lunatv": {
     "assets": {
       "amd64_nasync_com.personal.lunatv_6.6.4.0002.upk": 1,
-      "amd64_nasync_com.personal.lunatv_6.6.5.0003.upk": 46,
+      "amd64_nasync_com.personal.lunatv_6.6.5.0003.upk": 49,
       "arm64_nasync_com.personal.lunatv_6.6.4.0002.upk": 1,
       "arm64_nasync_com.personal.lunatv_6.6.5.0003.upk": 11
     },
@@ -425,9 +427,9 @@
   "com.personal.trilium": {
     "assets": {
       "amd64_nasync_com.personal.trilium_107.0.0.0006.upk": 6,
-      "amd64_nasync_com.personal.trilium_108.0.0.0007.upk": 0,
+      "amd64_nasync_com.personal.trilium_108.0.0.0007.upk": 1,
       "arm64_nasync_com.personal.trilium_107.0.0.0006.upk": 3,
-      "arm64_nasync_com.personal.trilium_108.0.0.0007.upk": 0
+      "arm64_nasync_com.personal.trilium_108.0.0.0007.upk": 2
     },
     "baseline": 14
   },
@@ -444,7 +446,7 @@
   },
   "com.personal.ugnasclub.mobile": {
     "assets": {
-      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 30,
+      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 32,
       "arm64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 12
     },
     "baseline": 0
@@ -457,14 +459,14 @@
       "amd64_nasync_com.personal.ugstore_0.1.0.0031.upk": 15,
       "amd64_nasync_com.personal.ugstore_0.1.0.0032.upk": 26,
       "amd64_nasync_com.personal.ugstore_0.1.0.0034.upk": 15,
-      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 47,
+      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 48,
       "arm64_nasync_com.personal.ugstore_0.1.0.0028.upk": 7,
       "arm64_nasync_com.personal.ugstore_0.1.0.0029.upk": 3,
       "arm64_nasync_com.personal.ugstore_0.1.0.0030.upk": 5,
       "arm64_nasync_com.personal.ugstore_0.1.0.0031.upk": 9,
       "arm64_nasync_com.personal.ugstore_0.1.0.0032.upk": 13,
       "arm64_nasync_com.personal.ugstore_0.1.0.0034.upk": 11,
-      "arm64_nasync_com.personal.ugstore_0.1.0.0035.upk": 25
+      "arm64_nasync_com.personal.ugstore_0.1.0.0035.upk": 26
     },
     "baseline": 141
   },
@@ -512,9 +514,9 @@
   "com.qbee.qbittorrent": {
     "assets": {
       "amd64_nasync_com.qbee.qbittorrent_5.2.4.0005.upk": 12,
-      "amd64_nasync_com.qbee.qbittorrent_5.3.1.0006.upk": 0,
+      "amd64_nasync_com.qbee.qbittorrent_5.3.1.0006.upk": 1,
       "arm64_nasync_com.qbee.qbittorrent_5.2.4.0005.upk": 4,
-      "arm64_nasync_com.qbee.qbittorrent_5.3.1.0006.upk": 0
+      "arm64_nasync_com.qbee.qbittorrent_5.3.1.0006.upk": 1
     },
     "baseline": 3
   },
@@ -545,12 +547,12 @@
   },
   "com.wushuo.anirss": {
     "assets": {
-      "amd64_nasync_com.wushuo.anirss_3.3.1.0022.upk": 1,
-      "amd64_nasync_com.wushuo.anirss_3.3.2.0023.upk": 0,
-      "arm64_nasync_com.wushuo.anirss_3.3.1.0022.upk": 1,
-      "arm64_nasync_com.wushuo.anirss_3.3.2.0023.upk": 0
+      "amd64_nasync_com.wushuo.anirss_3.3.2.0023.upk": 1,
+      "amd64_nasync_com.wushuo.anirss_3.3.3.0024.upk": 0,
+      "arm64_nasync_com.wushuo.anirss_3.3.2.0023.upk": 1,
+      "arm64_nasync_com.wushuo.anirss_3.3.3.0024.upk": 0
     },
-    "baseline": 27
+    "baseline": 29
   },
   "com.xnkyn.p2peeproxy": {
     "assets": {
