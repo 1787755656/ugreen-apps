@@ -36,7 +36,8 @@ apps/<app>/com.xxx.xxx/
   `scripts/apps/<app>/meta.env` 的 `PROJECT_DIR` 同步改。
 - 改 `app_id` = 换应用身份：平台不认作同一应用的升级，老用户需卸载重装；
   商店条目、静态图标路径（`/ugreen/static/icons/<app_id>.png`）随之改变，
-  `apps.json` 由 catalog 工作流按新包名重新生成。
+  `apps.json`（旧版商店契约）与 `store.json`（新版商店契约，多 `assets[]` 含 sha256）
+  均由 catalog 工作流按新包名重新生成。
 - 历史先例：`smartdns-docker` 于 2026-11-21 由 `com.pymumu.smartdns.docker`
   改为 `com.docker.smartdns`（版本号不重置，构建号继续沿用该 app slug 的 tag 计数）。
 

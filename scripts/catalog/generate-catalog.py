@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -83,20 +84,44 @@ def read_project(py: Path) -> dict:
     return out
 
 
-def fetch_releases() -> list:
-    url = f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={1}"
-    releases, page = [], 1
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    while url:
+def fetch_json(url: str, token: str, tries: int = 3) -> list:
+    """抓 GitHub JSON，带重试。
+
+    单次 100 条 release 的响应体接近 1MB，弱网/代理抖动时 urllib 会抛
+    IncompleteRead（读到一半连接断了）。以前一次失败就让整个目录生成中断，
+    现在退避重试；三次都失败才抛出。"""
+    last = None
+    for i in range(tries):
         req = urllib.request.Request(url)
         if token:
             req.add_header("Authorization", f"Bearer {token}")
         req.add_header("Accept", "application/vnd.github+json")
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            batch = json.load(resp)
+        req.add_header("User-Agent", "ugreen-apps-catalog")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read()
+            return json.loads(raw)
+        except Exception as e:  # noqa: BLE001 —— 网络/解析都可能抖，重试一次
+            last = e
+            if i + 1 < tries:
+                print(f"warn: 抓取失败（{i + 1}/{tries}），重试: {e}", file=sys.stderr)
+                time.sleep(1.5 * (i + 1))
+    raise last
+
+
+def fetch_releases() -> list:
+    # 每页 30 条：响应体小（弱网/代理下 1MB 级的响应容易半途断开），
+    # 页数多一点但每页都能重试，整体更稳。
+    per_page = 30
+    url = f"https://api.github.com/repos/{REPO}/releases?per_page={per_page}&page=1"
+    releases, page = [], 1
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    while url:
+        batch = fetch_json(url, token)
         releases.extend(batch)
         page += 1
-        url = f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={page}" if len(batch) == 100 else None
+        url = (f"https://api.github.com/repos/{REPO}/releases?per_page={per_page}&page={page}"
+               if len(batch) == per_page else None)
     return [r for r in releases if not r.get("draft")]
 
 
@@ -160,6 +185,8 @@ def main() -> None:
         hidden_apps = set()
 
     entries, missing = [], []
+    # assets_by_app 只进 store.json（新版商店）；apps.json 维持旧形态不变。
+    assets_by_app: dict[str, list] = {}
     for slug_dir in sorted((root / "apps").iterdir()):
         if not slug_dir.is_dir():
             continue  # 跳过 .DS_Store 之类混进来的文件
@@ -169,7 +196,13 @@ def main() -> None:
             missing.append(slug)
             continue
         rel = rels[0]
-        meta = read_meta(root / "scripts/apps" / slug / "meta.env")
+        meta_path = root / "scripts/apps" / slug / "meta.env"
+        if not meta_path.exists():
+            # 本地缺 meta.env 的半成品目录（正在接的新应用）不该拖垮整次生成：
+            # 跳过并明确提示，CI 上正常仓库不会走到这里。
+            print(f"warn: {slug} 缺 scripts/apps/{slug}/meta.env，跳过", file=sys.stderr)
+            continue
+        meta = read_meta(meta_path)
         app_id = meta.get("APP_ID", "")
         if not app_id:
             print(f"warn: {slug} meta.env 缺 APP_ID，跳过", file=sys.stderr)
@@ -179,13 +212,33 @@ def main() -> None:
         proj = read_project(slug_dir / app_id / "project.yaml")
 
         urls, upk_version, platforms = {}, "", []
+        # assets[] 是新的资产清单：除了地址，还固化大小与 SHA-256。
+        # 摘要取 GitHub Release 资产自带的 digest（上传时由 GitHub 计算），
+        # 不依赖我们额外跑一遍 hash —— 它就是这次上传的字节摘要，改包必变。
+        # 服务端/客户端据此做"字节有没有被改"的基准（非 GitHub 源或 API
+        # 不可达时兜底；可控来源仍由客户端独立校验）。
+        assets = []
         for a in rel.get("assets", []):
             m = ASSET_RE.match(a["name"])
             if not m or m.group("appid") != app_id:
                 continue
-            urls[m.group(1)] = a["browser_download_url"]
-            platforms.append(m.group(1))
+            plat = m.group(1)
+            urls[plat] = a["browser_download_url"]
+            platforms.append(plat)
             upk_version = m.group("ver")
+            digest = (a.get("digest") or "").strip().lower()
+            sha = digest.split(":", 1)[1] if digest.startswith("sha256:") else ""
+            asset = {
+                "kind": "upk",
+                "platform": plat,
+                "url": a["browser_download_url"],
+                "file_name": a["name"],
+            }
+            if a.get("size"):
+                asset["size"] = int(a["size"])
+            if sha:
+                asset["sha256"] = sha
+            assets.append(asset)
         downloads = downloads_by_appid.get(app_id, 0)
         if not urls:
             print(f"warn: {slug} 最新 release 无匹配 {app_id} 的 upk 资产，跳过", file=sys.stderr)
@@ -196,6 +249,7 @@ def main() -> None:
         category = meta.get("CATALOG_CATEGORY") or TAG_TYPE_MAP.get(
             tag_types[0] if tag_types else "", "system")
 
+        assets_by_app[app_id] = assets
         entries.append({
             "appname": app_id,
             "display_name": meta.get("RELEASE_TITLE") or proj.get("name") or slug,
@@ -274,9 +328,27 @@ def main() -> None:
         except Exception as e:  # noqa: BLE001
             print(f"warn: 读取 extra-apps.json 失败: {e}", file=sys.stderr)
 
-    out = json.dumps({"apps": entries}, ensure_ascii=False, indent=2) + "\n"
-    (root / "apps.json").write_text(out, encoding="utf-8")
-    print(f"apps.json: {len(entries)} 个应用" + (f"；无 release: {missing}" if missing else ""))
+    # apps.json：旧版商店的契约，字段与历史逐字一致（绝不加 assets）。
+    old_out = json.dumps({"apps": entries}, ensure_ascii=False, indent=2) + "\n"
+    (root / "apps.json").write_text(old_out, encoding="utf-8")
+
+    # store.json：新版商店（ugstore-admin 0.1.0.0070+ / 服务端 0.1.0.0070+）。
+    # 在旧条目上补 assets[]（含 size / sha256），其余字段保持一致，
+    # 这样新商店能拿到摘要基准，旧商店继续读 apps.json 完全不受影响。
+    new_entries = []
+    for e in entries:
+        n = dict(e)
+        # 静态条目自己声明了 assets 就尊重它，不覆盖。
+        if "assets" not in n:
+            a = assets_by_app.get(n.get("appname"))
+            if a:
+                n["assets"] = a
+        new_entries.append(n)
+    new_out = json.dumps({"schema": 2, "apps": new_entries}, ensure_ascii=False, indent=2) + "\n"
+    (root / "store.json").write_text(new_out, encoding="utf-8")
+
+    print(f"apps.json: {len(entries)} 个应用（旧版契约）" + (f"；无 release: {missing}" if missing else ""))
+    print(f"store.json: {len(new_entries)} 个应用，{sum(1 for e in new_entries if e.get('assets'))} 个带 assets")
 
 
 if __name__ == "__main__":
