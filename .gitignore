@@ -99,3 +99,7 @@ apps/librespeed/com.personal.librespeed/rootfs_common/licenses/
 apps/librespeed/com.personal.librespeed/rootfs_common/zoneinfo/
 # LibreSpeed build.sh 的本地缓存（上游源码 clone + Go 工具链；CI 用 RUNNER_TEMP）。
 scripts/apps/librespeed/.build-cache/
+
+# Python 本地运行缓存，2026-12-06 误提交过两个 .pyc，这里永久忽略。
+__pycache__/
+*.pyc
