@@ -233,7 +233,7 @@
       },
       "service_port": 25400,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/deenmusic/com.personal.deenmusic/rootfs_common/icon.png",
-      "download_count": 68,
+      "download_count": 70,
       "app_type": "native",
       "category": "download",
       "build_source": "ci",
@@ -656,7 +656,7 @@
       },
       "service_port": 28173,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/metatube/com.metatube.server/rootfs_common/icon.png",
-      "download_count": 19,
+      "download_count": 21,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
@@ -1099,31 +1099,6 @@
           "description": "选择存放 Redis 数据文件（dump.rdb / AOF）的共享文件夹，选好即完成授权。 数据会存到该目录下的 redis-data 子目录。留空也能安装，数据存到应用数据目录。 安装后再改这一项的话，打开应用会出现「迁移数据目录」的卡片， 点一次即可自动停服、复制、校验并在新位置启动。"
         }
       ]
-    },
-    {
-      "appname": "com.personal.shiguangnotes",
-      "display_name": "拾光便签",
-      "description": "NAS 上的私有便签与共享空间。支持富文本 / Markdown 编辑、七种纸张主题、 插入图片、导出 PNG 与公众号排版，便签正文与图片全部保存在本机， 不经过第三方云服务。默认管理员账号 admin，默认密码 shiguang123，登录后请尽快修改。",
-      "homepage_url": "https://github.com/Alicace/shiguang-notes",
-      "updated_at": "2026-12-06",
-      "version": "0.9.5",
-      "upk_version": "0.9.5.0001",
-      "release_tag": "shiguangnotes/v0.9.5",
-      "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/shiguangnotes/v0.9.5/amd64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/shiguangnotes/v0.9.5/arm64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk"
-      },
-      "service_port": 25176,
-      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/shiguangnotes/com.personal.shiguangnotes/rootfs_common/icon.png",
-      "download_count": 0,
-      "app_type": "native",
-      "category": "system",
-      "build_source": "ci",
-      "platforms": [
-        "amd64",
-        "arm64"
-      ],
-      "install_params": null
     },
     {
       "appname": "com.docker.smartdns",
@@ -1726,7 +1701,7 @@
       },
       "service_port": 21166,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/randomvideo-icon.png",
-      "download_count": 64,
+      "download_count": 65,
       "app_type": "native",
       "category": "media",
       "platforms": [
@@ -1757,7 +1732,7 @@
       },
       "service_port": 28471,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/workbuddy-icon.png",
-      "download_count": 119,
+      "download_count": 120,
       "app_type": "native",
       "category": "ai",
       "platforms": [
