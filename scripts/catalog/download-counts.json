@@ -77,9 +77,9 @@
   "com.magiccode.magicpush": {
     "assets": {
       "amd64_nasync_com.magiccode.magicpush_1.15.0.0008.upk": 15,
-      "amd64_nasync_com.magiccode.magicpush_1.16.0.0009.upk": 0,
+      "amd64_nasync_com.magiccode.magicpush_1.16.0.0009.upk": 1,
       "arm64_nasync_com.magiccode.magicpush_1.15.0.0008.upk": 5,
-      "arm64_nasync_com.magiccode.magicpush_1.16.0.0009.upk": 0
+      "arm64_nasync_com.magiccode.magicpush_1.16.0.0009.upk": 2
     },
     "baseline": 6
   },
@@ -168,7 +168,7 @@
   "com.personal.chromium": {
     "assets": {
       "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 28,
-      "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 45
+      "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 46
     },
     "baseline": 0
   },
@@ -184,11 +184,11 @@
   "com.personal.deenmusic": {
     "assets": {
       "amd64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 8,
-      "amd64_nasync_com.personal.deenmusic_0.8.2.0016.upk": 2,
+      "amd64_nasync_com.personal.deenmusic_0.8.2.0017.upk": 0,
       "arm64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 7,
-      "arm64_nasync_com.personal.deenmusic_0.8.2.0016.upk": 10
+      "arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk": 0
     },
-    "baseline": 41
+    "baseline": 53
   },
   "com.personal.deepseekharness": {
     "assets": {
@@ -261,7 +261,7 @@
   },
   "com.personal.liteparser": {
     "assets": {
-      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 45,
+      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 46,
       "arm64_nasync_com.personal.liteparser_0.3.0.0010.upk": 15
     },
     "baseline": 0
@@ -305,7 +305,7 @@
   "com.personal.myip": {
     "assets": {
       "amd64_nasync_com.personal.myip_8.2.0.0003.upk": 11,
-      "amd64_nasync_com.personal.myip_8.3.0.0004.upk": 15,
+      "amd64_nasync_com.personal.myip_8.3.0.0004.upk": 16,
       "arm64_nasync_com.personal.myip_8.2.0.0003.upk": 1,
       "arm64_nasync_com.personal.myip_8.3.0.0004.upk": 1
     },
@@ -378,7 +378,7 @@
     "assets": {
       "amd64_nasync_com.personal.randomvideo_0.1.0.0006.upk": 11,
       "amd64_nasync_com.personal.randomvideo_0.1.0.0010.upk": 8,
-      "amd64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 19,
+      "amd64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 24,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0006.upk": 2,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0010.upk": 4,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 15
@@ -400,6 +400,13 @@
       "amd64_nasync_com.personal.redis_8.10.0.0007.upk": 8,
       "arm64_nasync_com.personal.redis_8.10.0.0001.upk": 2,
       "arm64_nasync_com.personal.redis_8.10.0.0007.upk": 1
+    },
+    "baseline": 0
+  },
+  "com.personal.shiguangnotes": {
+    "assets": {
+      "amd64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk": 0,
+      "arm64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk": 0
     },
     "baseline": 0
   },
@@ -461,7 +468,7 @@
       "amd64_nasync_com.personal.ugstore_0.1.0.0031.upk": 15,
       "amd64_nasync_com.personal.ugstore_0.1.0.0032.upk": 26,
       "amd64_nasync_com.personal.ugstore_0.1.0.0034.upk": 15,
-      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 57,
+      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 58,
       "arm64_nasync_com.personal.ugstore_0.1.0.0028.upk": 7,
       "arm64_nasync_com.personal.ugstore_0.1.0.0029.upk": 3,
       "arm64_nasync_com.personal.ugstore_0.1.0.0030.upk": 5,
@@ -475,7 +482,7 @@
   "com.personal.ugtheme": {
     "assets": {
       "amd64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 29,
-      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 44,
+      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 45,
       "arm64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 10,
       "arm64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 21
     },
@@ -484,7 +491,7 @@
   "com.personal.workbuddy": {
     "assets": {
       "amd64_nasync_com.personal.workbuddy_5.6.2.0019.upk": 79,
-      "arm64_nasync_com.personal.workbuddy_5.6.2.0019.upk": 38
+      "arm64_nasync_com.personal.workbuddy_5.6.2.0019.upk": 40
     },
     "baseline": 0
   },
