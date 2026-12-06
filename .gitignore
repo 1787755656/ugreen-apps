@@ -23,9 +23,6 @@ apps/*/*/rootfs_common/geoip/*.mmdb.gz
 # 打包成品只进 GitHub Releases，不进 git（根目录的本地手工构建产物）
 *.upk
 
-# 拾光便签的前端 (rootfs_common/www) 由 build.sh 现场从上游 vite 产物生成
-apps/shiguangnotes/com.personal.shiguangnotes/rootfs_common/www/
-
 # clouddl 的前端 (rootfs_common/www) 由 build.sh 现场从上游生成（上游 static
 # 拷贝 + UGOS 认证适配层 + 文案 patch），跟着上游 tag 走，不进 git。
 apps/clouddl/com.personal.clouddl/rootfs_common/www/

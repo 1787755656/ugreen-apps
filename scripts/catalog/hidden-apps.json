@@ -1,7 +1,6 @@
 {
   "apps": [
     "com.personal.baota",
-    "com.personal.1panel",
-    "com.personal.shiguangnotes"
+    "com.personal.1panel"
   ]
 }

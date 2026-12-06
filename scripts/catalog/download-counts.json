@@ -403,13 +403,6 @@
     },
     "baseline": 0
   },
-  "com.personal.shiguangnotes": {
-    "assets": {
-      "amd64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk": 0,
-      "arm64_nasync_com.personal.shiguangnotes_0.9.5.0001.upk": 0
-    },
-    "baseline": 0
-  },
   "com.personal.sub2api": {
     "assets": {
       "amd64_nasync_com.personal.sub2api_0.2.26.0022.upk": 2,
