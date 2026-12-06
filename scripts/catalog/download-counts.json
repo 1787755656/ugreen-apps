@@ -183,12 +183,12 @@
   },
   "com.personal.deenmusic": {
     "assets": {
-      "amd64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 8,
       "amd64_nasync_com.personal.deenmusic_0.8.2.0017.upk": 1,
-      "arm64_nasync_com.personal.deenmusic_0.7.10.0015.upk": 7,
-      "arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk": 1
+      "amd64_nasync_com.personal.deenmusic_0.8.3.0018.upk": 0,
+      "arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk": 1,
+      "arm64_nasync_com.personal.deenmusic_0.8.3.0018.upk": 0
     },
-    "baseline": 53
+    "baseline": 68
   },
   "com.personal.deepseekharness": {
     "assets": {

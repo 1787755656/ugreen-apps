@@ -351,12 +351,12 @@
       "description": "把网易云音乐、QQ 音乐和酷狗音乐上的歌曲直接下载到 NAS，支持歌单定时同步， 不经过电脑中转。\n在应用里粘贴歌单链接或 ID 就能加入监控，可以设置多个同步时间点（带随机抖动）， 到点自动把歌单里的新歌抓下来。下载支持断点续传、失败重试， 音质可以按平台分别设置（含会员高阶档，取不到时自动降档）， 完成后会把封面、歌词、专辑等元数据写进文件，也可以在文件名里附加专辑防同名冲突。\n三个平台都支持多账号：Cookie 粘贴或扫码登录都能用，账号之间可以选择接力或轮询， 还能按每月额度、每小时限额来分配。下载队列可以单个或批量暂停、继续、删除， 总览页实时显示速度与进度。\n运行环境是内置的：三个平台的 API 服务随应用一起安装、随应用启动，不需要另外部署。 第一次打开用 admin / admin123 登录（会强制改密码）。 数据、账号凭据和下载记录都只保存在这台 NAS 上。\n注意：本应用不是上述平台的官方产品，使用的是第三方接口，对方随时可能调整风控， 请自行承担账号风险，并确保下载的内容你有合法的使用权。\n本应用由 chongya369 的开源项目 music-downloader 移植而来（已修改：适配绿联的 应用沙箱、网关前缀与登录方式），原项目地址见「源代码」链接。",
       "homepage_url": "https://github.com/chongya369/music-downloader",
       "updated_at": "2026-12-06",
-      "version": "0.8.2",
-      "upk_version": "0.8.2.0017",
-      "release_tag": "deenmusic/v0.8.2-r1",
+      "version": "0.8.3",
+      "upk_version": "0.8.3.0018",
+      "release_tag": "deenmusic/v0.8.3",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.2-r1/amd64_nasync_com.personal.deenmusic_0.8.2.0017.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.2-r1/arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.3/amd64_nasync_com.personal.deenmusic_0.8.3.0018.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.3/arm64_nasync_com.personal.deenmusic_0.8.3.0018.upk"
       },
       "service_port": 25400,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/deenmusic/com.personal.deenmusic/rootfs_common/icon.png",
@@ -379,18 +379,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.2-r1/amd64_nasync_com.personal.deenmusic_0.8.2.0017.upk",
-          "file_name": "amd64_nasync_com.personal.deenmusic_0.8.2.0017.upk",
-          "size": 124086367,
-          "sha256": "e77ac453f51ba3c503b57c2fe69cfce1d492e9ab75e7f24c8089a887d2e81bbb"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.3/amd64_nasync_com.personal.deenmusic_0.8.3.0018.upk",
+          "file_name": "amd64_nasync_com.personal.deenmusic_0.8.3.0018.upk",
+          "size": 124285717,
+          "sha256": "e4ebfb57fb0054c7119b02534eb1af50aa3e993758f7331d545a3d149a066295"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.2-r1/arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk",
-          "file_name": "arm64_nasync_com.personal.deenmusic_0.8.2.0017.upk",
-          "size": 120689602,
-          "sha256": "cb8b9945b887fbc82ba5f2e9aa567d03ffb5e6c41d75f7e6d9359f42f3c2d5bf"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deenmusic/v0.8.3/arm64_nasync_com.personal.deenmusic_0.8.3.0018.upk",
+          "file_name": "arm64_nasync_com.personal.deenmusic_0.8.3.0018.upk",
+          "size": 120701437,
+          "sha256": "4fa8d1980d1d55d694a22288849ed35942c884fb5168e986e69b38b889140d76"
         }
       ]
     },
