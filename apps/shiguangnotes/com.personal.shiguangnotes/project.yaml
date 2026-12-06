@@ -1,0 +1,81 @@
+# 拾光便签 (shiguang-notes) — UGOS Pro 原生应用
+#
+# 上游：https://github.com/Alicace/shiguang-notes （Apache-2.0）
+# 上游是飞牛 fnOS 原生包（.fpk），本包把同一套 Node 服务改造为 UGOS 原生应用：
+#   · 上游原生模式监听 unix socket + 走飞牛账号体系（fnOS 独有，UGOS 没有）
+#   · 本包改成普通 Web 模式（TCP 端口 + 应用自建账号），由 bin/bootstrap.mjs 注入路径
+#   · 前端按「非原生」构建（base=/，无 /app/fnnotes-m0 前缀），产物进 rootfs_common/www
+#   · open_type=inner：页面由网关静态 serve，只有 /api/* 反代到进程；插图因此挂在 /api/images 下
+spec_version: "2.1"
+
+app_id: com.personal.shiguangnotes
+version: 0.9.5
+
+support_arch:
+  - amd64
+  - arm64
+
+supports:
+  - pc
+  - app
+
+# 启动链不经过 shell：直接调 bin/node，用 -e 内联 JS 作为入口。
+# 平台只把 start_cmd 的【首个 token】绝对化，且 unit 的 WorkingDirectory 是 data/，
+# 所以不能写 `bin/node bin/bootstrap.mjs`（会被解析成 <data>/bin/bootstrap.mjs）。
+# -e 那串必须用【双引号】：ExecStart 走 shell 风格分词，裸单引号会被剥掉。
+start_cmd: bin/node -e "import(require('url').pathToFileURL(require('path').join(require('path').dirname(process.execPath),'bootstrap.mjs')).href).catch(e=>{console.error('[shiguang] 启动失败',e);process.exit(1)})"
+
+# 与 bootstrap.mjs 里的 DEFAULT_PORT 保持一致
+port: 25176
+
+# inner：页面由 UGOS 网关从 rootfs_common/www 静态 serve，桌面内嵌窗口打开；
+# 只有 /api/* 经网关反代到上面的 port（网关不剥离 /api 前缀，后端路由本来就是 /api/xxx）。
+open_type: inner
+proxy_path: api
+
+tag_types:
+  - utility
+
+# 占位值，正式上架前请联系绿联确认真实固件版本号
+depend_fw_version: 1.13.0.0000
+
+allow_add_access_path: false
+support_migration: true
+
+# 权限画像：只需出站。便签数据全部落在应用自己的 data/ 目录，不碰共享目录。
+# NETWORK.ACCESS_INTERNET 用于七牛图床上传、更新清单（GitHub / 镜像）与可选 AI 审阅。
+# 不声明 SYSTEM.EXEC_SYSTEM_COMMAND：启动链不经 shell，fork/exec 的是包内自带 bin/node。
+permissions:
+  - NETWORK.ACCESS_INTERNET
+
+license_agreement_link:
+  - https://github.com/Alicace/shiguang-notes/blob/main/LICENSE
+source_code_link:
+  - https://github.com/Alicace/shiguang-notes
+technical_support_link:
+  - https://github.com/Alicace/shiguang-notes/issues
+
+i18n:
+  zh-CN:
+    name: 拾光便签
+    description: >-
+      NAS 上的私有便签与共享空间。支持富文本 / Markdown 编辑、七种纸张主题、
+      插入图片、导出 PNG 与公众号排版，便签正文与图片全部保存在本机，
+      不经过第三方云服务。默认管理员账号 admin，默认密码 shiguang123，登录后请尽快修改。
+    author: Alicace
+    official: https://github.com/Alicace/shiguang-notes
+    help: https://github.com/Alicace/shiguang-notes#readme
+    publisher: 穿斯帕沃特
+    publisher_link: https://club.ugnas.com/home.php?mod=space&uid=10131
+  en-US:
+    name: Shiguang Notes
+    description: >-
+      Private notes and shared spaces hosted on your NAS. Rich text / Markdown editing,
+      seven paper themes, inline images, PNG export and WeChat article layout.
+      All note content and images stay on your device. Default admin account admin,
+      default password shiguang123 — please change it after the first login.
+    author: Alicace
+    official: https://github.com/Alicace/shiguang-notes
+    help: https://github.com/Alicace/shiguang-notes#readme
+    publisher: 穿斯帕沃特
+    publisher_link: https://club.ugnas.com/home.php?mod=space&uid=10131
