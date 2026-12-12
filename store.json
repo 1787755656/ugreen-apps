@@ -301,13 +301,13 @@
       "display_name": "Cloudreve",
       "description": "开源的私有云盘 / 文件分享系统。把 NAS 本机目录、WebDAV、S3、OneDrive、 阿里云 OSS、腾讯云 COS 等存储统一到一个网盘界面，支持多用户与用户组、 分享链接、离线下载、在线预览、WebDAV 挂载和直链。装好后用浏览器打开， 首次访问按页面提示创建管理员账号即可。需要访问 NAS 上的文件夹时，先在 应用设置里授权目录，再到「存储策略」里添加本机存储。数据保存在应用 数据目录，卸载应用会一并删除，重要数据请提前备份。",
       "homepage_url": "https://cloudreve.org/",
-      "updated_at": "2026-10-19",
-      "version": "4.19.1",
-      "upk_version": "4.19.1.0001",
-      "release_tag": "cloudreve/v4.19.1",
+      "updated_at": "2026-12-12",
+      "version": "4.20.0",
+      "upk_version": "4.20.0.0002",
+      "release_tag": "cloudreve/v4.20.0",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.19.1/amd64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.19.1/arm64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.20.0/amd64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.20.0/arm64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk"
       },
       "service_port": 25212,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/cloudreve/com.cloudreve.cloudreve/rootfs_common/icon.png",
@@ -330,18 +330,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.19.1/amd64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk",
-          "file_name": "amd64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk",
-          "size": 34776525,
-          "sha256": "0568edea8728d6b3d4ff6b0956f0704bc3750e272aa75d2be74a41c3fde377e6"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.20.0/amd64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk",
+          "file_name": "amd64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk",
+          "size": 37153199,
+          "sha256": "772c853d8a636a57336b8fa0d53a6404f181a7a923db9e59ab49ba81ea85f1a9"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.19.1/arm64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk",
-          "file_name": "arm64_nasync_com.cloudreve.cloudreve_4.19.1.0001.upk",
-          "size": 31777007,
-          "sha256": "ed8a1b2d2788e16082edb299cda55cdeeb079efd18645b44e547781c6fcc3e58"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/cloudreve/v4.20.0/arm64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk",
+          "file_name": "arm64_nasync_com.cloudreve.cloudreve_4.20.0.0002.upk",
+          "size": 34146956,
+          "sha256": "8533733a5305c9e802d2c8320536ab3d8b32f6fd89de6253372ce3a59ea304b5"
         }
       ]
     },
@@ -545,13 +545,13 @@
       "display_name": "FRP (fatedier/frp)",
       "description": "FRP 内网穿透(fatedier/frp)一体化管理,内置服务端 frps 与客户端 frpc 双角色,可单独或同时启用。服务端把 NAS 做成穿透节点供其它 机器接入,客户端把 NAS 上的 SSH、相册、下载工具等服务映射到远端 frp 服务器。自带网页管理壳:直接编辑两份配置文件,保存时自动 调用 frp 内置校验防止写坏,支持一键启停、重启与实时日志查看。 默认管理密码 frpadmin(区分大小写),登录后在页面右上角「修改 密码」里改成自己的密码,顶部提醒条会一直提示直到改掉。忘记密码 可删除应用数据目录下的 manager.json 再重启应用,密码恢复为默认 值(两个服务的启用状态会一并重置)。从桌面图标打开即可使用。",
       "homepage_url": "https://gofrp.org",
-      "updated_at": "2026-11-07",
-      "version": "0.72.0",
-      "upk_version": "0.72.0.0003",
-      "release_tag": "frp/v0.72.0-r1",
+      "updated_at": "2026-12-12",
+      "version": "0.72.1",
+      "upk_version": "0.72.1.0004",
+      "release_tag": "frp/v0.72.1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.0-r1/amd64_nasync_com.personal.atou.frp_0.72.0.0003.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.0-r1/arm64_nasync_com.personal.atou.frp_0.72.0.0003.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.1/amd64_nasync_com.personal.atou.frp_0.72.1.0004.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.1/arm64_nasync_com.personal.atou.frp_0.72.1.0004.upk"
       },
       "service_port": 28600,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/frp/com.personal.atou.frp/rootfs_common/icon.png",
@@ -568,18 +568,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.0-r1/amd64_nasync_com.personal.atou.frp_0.72.0.0003.upk",
-          "file_name": "amd64_nasync_com.personal.atou.frp_0.72.0.0003.upk",
-          "size": 15572494,
-          "sha256": "7045f346b391e3736b14f3bcb43d5b3fcb749a664f9d81342b5ce70f0b50d771"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.1/amd64_nasync_com.personal.atou.frp_0.72.1.0004.upk",
+          "file_name": "amd64_nasync_com.personal.atou.frp_0.72.1.0004.upk",
+          "size": 15572774,
+          "sha256": "1916849633b0f3961ac95d2e052740fbe84e19be2f7a436af786c4a37a9daa51"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.0-r1/arm64_nasync_com.personal.atou.frp_0.72.0.0003.upk",
-          "file_name": "arm64_nasync_com.personal.atou.frp_0.72.0.0003.upk",
-          "size": 13154304,
-          "sha256": "027482c33838b066c6b1df1184bf16adc73bf06ab615ee497c5c672a224276c8"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/frp/v0.72.1/arm64_nasync_com.personal.atou.frp_0.72.1.0004.upk",
+          "file_name": "arm64_nasync_com.personal.atou.frp_0.72.1.0004.upk",
+          "size": 13158816,
+          "sha256": "ab6369db4af572470703bfa03394ad2cd5e529f99bb56620ab403b3a3c494c36"
         }
       ]
     },
@@ -734,7 +734,7 @@
       },
       "service_port": 18083,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/liteclass/com.personal.liteclass/rootfs_common/icon.png",
-      "download_count": 20,
+      "download_count": 24,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -1274,7 +1274,7 @@
       },
       "service_port": 28940,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/nm3u8dlre/com.personal.nm3u8dlre/rootfs_common/icon.png",
-      "download_count": 14,
+      "download_count": 15,
       "app_type": "native",
       "category": "download",
       "build_source": "ci",
@@ -1849,7 +1849,7 @@
       },
       "service_port": 25435,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/sub2api/com.personal.sub2api/rootfs_common/icon.png",
-      "download_count": 41,
+      "download_count": 45,
       "app_type": "native",
       "category": "ai",
       "build_source": "ci",
@@ -1888,13 +1888,13 @@
       "display_name": "Trilium 笔记",
       "description": "装在 NAS 上的分层笔记与个人知识库。支持富文本、Markdown、代码、表格、 画布、思维导图、关系图、日历、Excalidraw 与 PDF 预览，带全文搜索、 属性查询、笔记版本历史和脚本扩展；数据全部保存在本机，多端打开同一个地址即可同步。 首次打开需要先设置管理员密码，之后凭该密码登录。",
       "homepage_url": "https://github.com/TriliumNext/Trilium",
-      "updated_at": "2026-11-29",
-      "version": "108.0.0",
-      "upk_version": "108.0.0.0007",
-      "release_tag": "trilium/v0.108.0",
+      "updated_at": "2026-12-12",
+      "version": "108.1.0",
+      "upk_version": "108.1.0.0008",
+      "release_tag": "trilium/v0.108.1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.0/amd64_nasync_com.personal.trilium_108.0.0.0007.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.0/arm64_nasync_com.personal.trilium_108.0.0.0007.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/arm64_nasync_com.personal.trilium_108.1.0.0008.upk"
       },
       "service_port": 28186,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/trilium/com.personal.trilium/rootfs_common/icon.png",
@@ -1911,18 +1911,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.0/amd64_nasync_com.personal.trilium_108.0.0.0007.upk",
-          "file_name": "amd64_nasync_com.personal.trilium_108.0.0.0007.upk",
-          "size": 98926713,
-          "sha256": "bc4b0889a711fe6ae631f5cca9e80a840b83fadf7cabb194cead73f816fa3747"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
+          "file_name": "amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
+          "size": 98930301,
+          "sha256": "8473c0c7b835de1e9546103afc41fad7f38980cbec782d1406851411ca4b362c"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.0/arm64_nasync_com.personal.trilium_108.0.0.0007.upk",
-          "file_name": "arm64_nasync_com.personal.trilium_108.0.0.0007.upk",
-          "size": 97543350,
-          "sha256": "45e953609a590ea44fd054d9ffee53a356a3cb9851c4087a4ffc5abf9714bda9"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/arm64_nasync_com.personal.trilium_108.1.0.0008.upk",
+          "file_name": "arm64_nasync_com.personal.trilium_108.1.0.0008.upk",
+          "size": 97543796,
+          "sha256": "b52f15f16008c2dc3b8e04115fcc6c43814e1671b41201866056bcc549c66e77"
         }
       ]
     },
@@ -2067,7 +2067,7 @@
       },
       "service_port": 21120,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/liteparser-icon.png",
-      "download_count": 61,
+      "download_count": 62,
       "app_type": "native",
       "category": "download",
       "platforms": [
