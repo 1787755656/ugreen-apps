@@ -464,8 +464,8 @@
   },
   "com.personal.ugosinstaller": {
     "assets": {
-      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 0,
-      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 0
+      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 1,
+      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 3
     },
     "baseline": 0
   },
