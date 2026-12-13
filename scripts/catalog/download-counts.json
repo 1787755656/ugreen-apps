@@ -153,6 +153,13 @@
     },
     "baseline": 0
   },
+  "com.personal.atou.ugstoreadmin": {
+    "assets": {
+      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 0,
+      "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 0
+    },
+    "baseline": 0
+  },
   "com.personal.baota": {
     "assets": {
       "amd64_nasync_com.personal.baota_13.1.0.0002.upk": 1,
@@ -452,6 +459,13 @@
     "assets": {
       "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 40,
       "arm64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 15
+    },
+    "baseline": 0
+  },
+  "com.personal.ugosinstaller": {
+    "assets": {
+      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 0,
+      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 0
     },
     "baseline": 0
   },
