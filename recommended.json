@@ -1,34 +1,24 @@
 {
   "apps": [
     {
-      "name": "com.wushuo.anirss",
+      "name": "com.personal.atou.ugstoreadmin",
       "app_type": "native",
-      "display_name": "ass (ANI-RSS)",
-      "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
-      "source_url": "https://github.com/wushuo894/ani-rss",
-      "github_repo": "wushuo894/ani-rss",
-      "latest_version": "3.2.36",
-      "updated_at": "2026-09-20"
+      "display_name": "三方应用商店",
+      "description": "面向 UGOS Pro 的第三方应用商店：浏览、安装、更新社区源里的原生应用，全程走系统应用中心的正式安装通道。支持开发者门户、荣誉头衔与兑换码，数据只保存在自己的 NAS 上。",
+      "source_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=6529",
+      "github_repo": "1787755656/ugreen-apps",
+      "latest_version": "0.2.0",
+      "updated_at": "2026-12-13"
     },
     {
-      "name": "com.ponphil.litepan",
+      "name": "com.personal.ugosinstaller",
       "app_type": "native",
-      "display_name": "LitePan",
-      "description": "网盘聚合挂载工具，把多个网盘账号统一到一个界面管理。支持跨盘秒传、 302 直链播放、WebDAV 共享，可生成 .strm 文件并自动刮削 nfo 与海报， 对接 Emby / Jellyfin 直连播放；另有 TMDB 目录整理、命名对齐、 缓存保持、离线下载与自动联动。默认管理员密码 admin，登录后请立即修改。 原生版不含 FUSE 本地挂载（沙箱无法访问 /dev/fuse），需要该功能请用 官方 Docker 部署。",
-      "source_url": "https://www.litepan.top",
-      "github_repo": "",
-      "latest_version": "0.5.6",
-      "updated_at": "2026-09-20"
-    },
-    {
-      "name": "com.kasbuky.frognas",
-      "app_type": "native",
-      "display_name": "旅行青蛙",
-      "description": "把《旅行青蛙·中国之旅》做成跑在绿联 NAS 上的原生网页应用（不依赖 Docker，包内自带 Node 运行时）。游戏引擎只在 NAS 上跑一份：手机、电脑、平板打开同一个地址看到的是同一个世界。时间轴在服务端，关掉浏览器青蛙照样出门、回家、寄明信片。存档在系统数据目录，升级不丢档。",
-      "source_url": "https://github.com/Kasbuky-sudo/frog-nas",
-      "github_repo": "Kasbuky-sudo/frog-nas",
-      "latest_version": "1.0.3",
-      "updated_at": "2026-11-07"
+      "display_name": "本地安装器",
+      "description": "把本机 .upk 交给系统应用中心安装/更新的本地安装器：不接应用源、不访问互联网，只与本机 UGOS 网关通信；商店可选“使用本地安装器”模式，由它持有管理员凭据执行安装。",
+      "source_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=6529",
+      "github_repo": "1787755656/ugreen-apps",
+      "latest_version": "0.1.0",
+      "updated_at": "2026-12-13"
     }
   ]
 }
