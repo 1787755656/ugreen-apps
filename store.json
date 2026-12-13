@@ -2388,54 +2388,6 @@
         "arm64"
       ],
       "build_source": "manual"
-    },
-    {
-      "appname": "com.personal.atou.ugstoreadmin",
-      "display_name": "三方应用商店",
-      "description": "面向 UGOS Pro 的第三方应用商店：浏览、安装、更新来自社区源的原生应用，全程走系统应用中心的正式安装通道。支持开发者门户（开发者自填资料、提交上架申请并等待审核）、荣誉头衔与兑换码。数据与账号只保存在自己的 NAS 上；桌面端经网关身份自动鉴权，手机端使用访问密码闸。支持 amd64 / arm64 双架构。",
-      "homepage_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=6529",
-      "updated_at": "2026-12-13",
-      "version": "0.2.0",
-      "upk_version": "0.2.0.0001",
-      "release_tag": "ugstoreadmin/0.2.0.0001",
-      "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ugstoreadmin/0.2.0.0001/amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ugstoreadmin/0.2.0.0001/arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk"
-      },
-      "service_port": 21313,
-      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 0,
-      "app_type": "native",
-      "category": "system",
-      "platforms": [
-        "amd64",
-        "arm64"
-      ],
-      "build_source": "manual"
-    },
-    {
-      "appname": "com.personal.ugosinstaller",
-      "display_name": "本地安装器",
-      "description": "把本机 .upk 交给系统应用中心安装/更新的本地安装器。不接应用源、不访问互联网，只与本机 UGOS 网关通信；商店可选「使用本地安装器」模式，由它持有管理员凭据并执行安装。支持 amd64 / arm64 双架构。",
-      "homepage_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=6529",
-      "updated_at": "2026-12-13",
-      "version": "0.1.0",
-      "upk_version": "0.1.0.0025",
-      "release_tag": "ugosinstaller/0.1.0.0025",
-      "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ugosinstaller/0.1.0.0025/amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ugosinstaller/0.1.0.0025/arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk"
-      },
-      "service_port": 21320,
-      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugosinstaller-icon.png",
-      "download_count": 0,
-      "app_type": "native",
-      "category": "system",
-      "platforms": [
-        "amd64",
-        "arm64"
-      ],
-      "build_source": "manual"
     }
   ]
 }
