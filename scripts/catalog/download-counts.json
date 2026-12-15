@@ -96,7 +96,7 @@
   },
   "com.natfrp.launcher": {
     "assets": {
-      "amd64_nasync_com.natfrp.launcher_2026.10.23.0007.upk": 4,
+      "amd64_nasync_com.natfrp.launcher_2026.10.23.0007.upk": 6,
       "amd64_nasync_com.natfrp.launcher_2026.10.7.0005.upk": 4,
       "arm64_nasync_com.natfrp.launcher_2026.10.23.0007.upk": 3,
       "arm64_nasync_com.natfrp.launcher_2026.10.7.0005.upk": 4
@@ -149,14 +149,14 @@
   "com.personal.atou.musicsub": {
     "assets": {
       "amd64_nasync_com.personal.atou.musicsub_0.2.1.0003.upk": 9,
-      "arm64_nasync_com.personal.atou.musicsub_0.2.1.0003.upk": 2
+      "arm64_nasync_com.personal.atou.musicsub_0.2.1.0003.upk": 3
     },
     "baseline": 0
   },
   "com.personal.atou.ugstoreadmin": {
     "assets": {
-      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 1,
-      "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 0
+      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 11,
+      "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 8
     },
     "baseline": 0
   },
@@ -176,7 +176,7 @@
   },
   "com.personal.chromium": {
     "assets": {
-      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 29,
+      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 32,
       "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 46
     },
     "baseline": 0
@@ -186,7 +186,7 @@
       "amd64_nasync_com.personal.clouddl_1.5.9.0004.upk": 1,
       "amd64_nasync_com.personal.clouddl_1.5.9.0010.upk": 20,
       "arm64_nasync_com.personal.clouddl_1.5.9.0004.upk": 1,
-      "arm64_nasync_com.personal.clouddl_1.5.9.0010.upk": 8
+      "arm64_nasync_com.personal.clouddl_1.5.9.0010.upk": 9
     },
     "baseline": 0
   },
@@ -195,7 +195,7 @@
       "amd64_nasync_com.personal.deenmusic_0.8.5.0020.upk": 4,
       "amd64_nasync_com.personal.deenmusic_0.8.6.0021.upk": 11,
       "arm64_nasync_com.personal.deenmusic_0.8.5.0020.upk": 6,
-      "arm64_nasync_com.personal.deenmusic_0.8.6.0021.upk": 4
+      "arm64_nasync_com.personal.deenmusic_0.8.6.0021.upk": 8
     },
     "baseline": 85
   },
@@ -219,7 +219,7 @@
   },
   "com.personal.easytier": {
     "assets": {
-      "amd64_nasync_com.personal.easytier_2.6.4.0003.upk": 2,
+      "amd64_nasync_com.personal.easytier_2.6.4.0003.upk": 4,
       "arm64_nasync_com.personal.easytier_2.6.4.0003.upk": 3
     },
     "baseline": 0
@@ -305,7 +305,7 @@
   "com.personal.mook": {
     "assets": {
       "amd64_nasync_com.personal.mook_0.2.8.0004.upk": 7,
-      "amd64_nasync_com.personal.mook_0.4.6.0005.upk": 26,
+      "amd64_nasync_com.personal.mook_0.4.6.0005.upk": 27,
       "arm64_nasync_com.personal.mook_0.2.8.0004.upk": 3,
       "arm64_nasync_com.personal.mook_0.4.6.0005.upk": 5
     },
@@ -325,7 +325,7 @@
       "amd64_nasync_com.personal.navidrome_0.64.2.0004.upk": 2,
       "amd64_nasync_com.personal.navidrome_0.64.2.0005.upk": 6,
       "arm64_nasync_com.personal.navidrome_0.64.2.0004.upk": 1,
-      "arm64_nasync_com.personal.navidrome_0.64.2.0005.upk": 8
+      "arm64_nasync_com.personal.navidrome_0.64.2.0005.upk": 10
     },
     "baseline": 0
   },
@@ -343,7 +343,7 @@
   "com.personal.nm3u8dlre": {
     "assets": {
       "amd64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 9,
-      "arm64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 6
+      "arm64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 8
     },
     "baseline": 0
   },
@@ -415,7 +415,7 @@
   "com.personal.sub2api": {
     "assets": {
       "amd64_nasync_com.personal.sub2api_0.2.28.0024.upk": 2,
-      "amd64_nasync_com.personal.sub2api_0.2.29.0025.upk": 1,
+      "amd64_nasync_com.personal.sub2api_0.2.29.0025.upk": 2,
       "arm64_nasync_com.personal.sub2api_0.2.28.0024.upk": 5,
       "arm64_nasync_com.personal.sub2api_0.2.29.0025.upk": 2
     },
@@ -440,7 +440,7 @@
       "amd64_nasync_com.personal.trilium_108.0.0.0007.upk": 2,
       "amd64_nasync_com.personal.trilium_108.1.0.0008.upk": 1,
       "arm64_nasync_com.personal.trilium_108.0.0.0007.upk": 2,
-      "arm64_nasync_com.personal.trilium_108.1.0.0008.upk": 2
+      "arm64_nasync_com.personal.trilium_108.1.0.0008.upk": 3
     },
     "baseline": 23
   },
@@ -457,15 +457,15 @@
   },
   "com.personal.ugnasclub.mobile": {
     "assets": {
-      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 40,
-      "arm64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 15
+      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 41,
+      "arm64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 16
     },
     "baseline": 0
   },
   "com.personal.ugosinstaller": {
     "assets": {
-      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 2,
-      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 4
+      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 5,
+      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 6
     },
     "baseline": 0
   },
@@ -565,12 +565,12 @@
   },
   "com.wushuo.anirss": {
     "assets": {
-      "amd64_nasync_com.wushuo.anirss_3.3.9.0029.upk": 1,
-      "amd64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 0,
-      "arm64_nasync_com.wushuo.anirss_3.3.9.0029.upk": 1,
-      "arm64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 0
+      "amd64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 1,
+      "amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 0,
+      "arm64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 1,
+      "arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 0
     },
-    "baseline": 46
+    "baseline": 48
   },
   "com.xnkyn.p2peeproxy": {
     "assets": {
