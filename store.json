@@ -16,7 +16,7 @@
       },
       "service_port": 28737,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/100zip/com.personal.100zip/rootfs_common/icon.png",
-      "download_count": 36,
+      "download_count": 37,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -65,7 +65,7 @@
       },
       "service_port": 3080,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/adguardhome-docker/com.docker.adguardhome/rootfs_common/icon.png",
-      "download_count": 19,
+      "download_count": 20,
       "app_type": "docker",
       "category": "network",
       "build_source": "ci",
@@ -104,17 +104,17 @@
       "display_name": "ass (ANI-RSS)",
       "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
       "homepage_url": "https://github.com/wushuo894/ani-rss",
-      "updated_at": "2026-12-15",
-      "version": "4.0.4",
-      "upk_version": "4.0.4.0031",
-      "release_tag": "ani-rss/v4.0.4",
+      "updated_at": "2026-12-16",
+      "version": "4.0.5",
+      "upk_version": "4.0.5.0032",
+      "release_tag": "ani-rss/v4.0.5",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.4/amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.4/arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.5/amd64_nasync_com.wushuo.anirss_4.0.5.0032.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.5/arm64_nasync_com.wushuo.anirss_4.0.5.0032.upk"
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
-      "download_count": 50,
+      "download_count": 53,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
@@ -133,18 +133,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.4/amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk",
-          "file_name": "amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk",
-          "size": 105761714,
-          "sha256": "f5705be33f6fdfd0d176253f1949869eba60cfaadbdbc63012e72877997439b0"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.5/amd64_nasync_com.wushuo.anirss_4.0.5.0032.upk",
+          "file_name": "amd64_nasync_com.wushuo.anirss_4.0.5.0032.upk",
+          "size": 105763988,
+          "sha256": "30ab07c0ee542d3e9dcc68f659d59ddf06311c1925fd40d1b02ec2bda4ea45a7"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.4/arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk",
-          "file_name": "arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk",
-          "size": 104104436,
-          "sha256": "dc005add4229ac341816f1cf6f9cef97d9c894dddcb233e1274fb4a7b17bdaf0"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.5/arm64_nasync_com.wushuo.anirss_4.0.5.0032.upk",
+          "file_name": "arm64_nasync_com.wushuo.anirss_4.0.5.0032.upk",
+          "size": 104106284,
+          "sha256": "719fc94c118297470adf873453f6b7340c94c1be349407e643b95f7d52925038"
         }
       ]
     },
@@ -213,7 +213,7 @@
       },
       "service_port": 25900,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/chromium/com.personal.chromium/rootfs_common/icon.png",
-      "download_count": 78,
+      "download_count": 79,
       "app_type": "docker",
       "category": "browser",
       "build_source": "ci",
@@ -1129,13 +1129,13 @@
       "display_name": "MyIP (jason5ng32/MyIP)",
       "description": "开源 IP 工具箱 MyIP（ipcheck.ing）的绿联原生应用版本。查看本机 IP 与浏览器指纹，查询任意 IP 或域名的归属地、ASN、WHOIS、DNS 记录， 支持 DNS 泄漏检测、WebRTC 隐身测试和基于 Cloudflare 的网速测试。 免费数据源开箱即用。",
       "homepage_url": "https://ipcheck.ing",
-      "updated_at": "2026-12-02",
-      "version": "8.3.0",
-      "upk_version": "8.3.0.0004",
-      "release_tag": "myip/v8.3.0",
+      "updated_at": "2026-12-16",
+      "version": "8.4.0",
+      "upk_version": "8.4.0.0005",
+      "release_tag": "myip/v8.4.0",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.3.0/amd64_nasync_com.personal.myip_8.3.0.0004.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.3.0/arm64_nasync_com.personal.myip_8.3.0.0004.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.4.0/amd64_nasync_com.personal.myip_8.4.0.0005.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.4.0/arm64_nasync_com.personal.myip_8.4.0.0005.upk"
       },
       "service_port": 28966,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/myip/com.personal.myip/rootfs_common/icon.png",
@@ -1152,18 +1152,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.3.0/amd64_nasync_com.personal.myip_8.3.0.0004.upk",
-          "file_name": "amd64_nasync_com.personal.myip_8.3.0.0004.upk",
-          "size": 60676108,
-          "sha256": "cd37b078536606f2a5f592872aa435a3c3c32472060f0ce99126bee0525f2864"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.4.0/amd64_nasync_com.personal.myip_8.4.0.0005.upk",
+          "file_name": "amd64_nasync_com.personal.myip_8.4.0.0005.upk",
+          "size": 66448968,
+          "sha256": "808ba4510f44ac0c05c17c8fc97a98887e42546f9cd07e80599c754d9bd93988"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.3.0/arm64_nasync_com.personal.myip_8.3.0.0004.upk",
-          "file_name": "arm64_nasync_com.personal.myip_8.3.0.0004.upk",
-          "size": 59287038,
-          "sha256": "f4ca33e9e8c9e221e11faaa8faa70de8225dfa3d44bfbd1f60409eb21cb1cf0d"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/myip/v8.4.0/arm64_nasync_com.personal.myip_8.4.0.0005.upk",
+          "file_name": "arm64_nasync_com.personal.myip_8.4.0.0005.upk",
+          "size": 65059860,
+          "sha256": "dfb20742a593a5ffcdaeb2c3d7ee7464c775d963a471b03876dae7f436c08b5a"
         }
       ]
     },
@@ -1274,7 +1274,7 @@
       },
       "service_port": 28940,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/nm3u8dlre/com.personal.nm3u8dlre/rootfs_common/icon.png",
-      "download_count": 17,
+      "download_count": 18,
       "app_type": "native",
       "category": "download",
       "build_source": "ci",
@@ -1800,7 +1800,7 @@
       },
       "service_port": 6153,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/smartdns-docker/com.docker.smartdns/rootfs_common/icon.png",
-      "download_count": 19,
+      "download_count": 20,
       "app_type": "docker",
       "category": "system",
       "build_source": "ci",
@@ -1941,7 +1941,7 @@
       },
       "service_port": 28750,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ugtheme/com.personal.ugtheme/rootfs_common/icon.png",
-      "download_count": 124,
+      "download_count": 127,
       "app_type": "docker",
       "category": "system",
       "build_source": "ci",
@@ -2044,7 +2044,7 @@
       },
       "service_port": 21310,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstore-icon.png",
-      "download_count": 380,
+      "download_count": 381,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2067,7 +2067,7 @@
       },
       "service_port": 21120,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/liteparser-icon.png",
-      "download_count": 62,
+      "download_count": 63,
       "app_type": "native",
       "category": "download",
       "platforms": [
@@ -2476,7 +2476,7 @@
       },
       "service_port": 21166,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/randomvideo-icon.png",
-      "download_count": 66,
+      "download_count": 67,
       "app_type": "native",
       "category": "media",
       "platforms": [
@@ -2594,7 +2594,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 19,
+      "download_count": 25,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2618,7 +2618,7 @@
       },
       "service_port": 21320,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugosinstaller-icon.png",
-      "download_count": 11,
+      "download_count": 14,
       "app_type": "native",
       "category": "system",
       "platforms": [

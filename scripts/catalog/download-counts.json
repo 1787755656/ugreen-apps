@@ -36,7 +36,7 @@
   "com.docker.adguardhome": {
     "assets": {
       "amd64_nasync_com.docker.adguardhome_1.0.1.0004.upk": 3,
-      "amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk": 3,
+      "amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk": 4,
       "arm64_nasync_com.docker.adguardhome_1.0.1.0004.upk": 3,
       "arm64_nasync_com.docker.adguardhome_1.0.2.0005.upk": 4
     },
@@ -44,7 +44,7 @@
   },
   "com.docker.smartdns": {
     "assets": {
-      "amd64_nasync_com.docker.smartdns_48.5.0.0006.upk": 7,
+      "amd64_nasync_com.docker.smartdns_48.5.0.0006.upk": 8,
       "arm64_nasync_com.docker.smartdns_48.5.0.0006.upk": 3
     },
     "baseline": 9
@@ -114,7 +114,7 @@
   },
   "com.personal.100zip": {
     "assets": {
-      "amd64_nasync_com.personal.100zip_0.5.20.0004.upk": 7,
+      "amd64_nasync_com.personal.100zip_0.5.20.0004.upk": 8,
       "arm64_nasync_com.personal.100zip_0.5.20.0004.upk": 13
     },
     "baseline": 16
@@ -155,8 +155,8 @@
   },
   "com.personal.atou.ugstoreadmin": {
     "assets": {
-      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 11,
-      "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 8
+      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 14,
+      "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 11
     },
     "baseline": 0
   },
@@ -176,7 +176,7 @@
   },
   "com.personal.chromium": {
     "assets": {
-      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 32,
+      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 33,
       "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 46
     },
     "baseline": 0
@@ -270,7 +270,7 @@
   },
   "com.personal.liteparser": {
     "assets": {
-      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 46,
+      "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 47,
       "arm64_nasync_com.personal.liteparser_0.3.0.0010.upk": 16
     },
     "baseline": 0
@@ -313,12 +313,12 @@
   },
   "com.personal.myip": {
     "assets": {
-      "amd64_nasync_com.personal.myip_8.2.0.0003.upk": 11,
       "amd64_nasync_com.personal.myip_8.3.0.0004.upk": 16,
-      "arm64_nasync_com.personal.myip_8.2.0.0003.upk": 1,
-      "arm64_nasync_com.personal.myip_8.3.0.0004.upk": 5
+      "amd64_nasync_com.personal.myip_8.4.0.0005.upk": 0,
+      "arm64_nasync_com.personal.myip_8.3.0.0004.upk": 5,
+      "arm64_nasync_com.personal.myip_8.4.0.0005.upk": 0
     },
-    "baseline": 16
+    "baseline": 28
   },
   "com.personal.navidrome": {
     "assets": {
@@ -342,7 +342,7 @@
   },
   "com.personal.nm3u8dlre": {
     "assets": {
-      "amd64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 9,
+      "amd64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 10,
       "arm64_nasync_com.personal.nm3u8dlre_0.6.0.0002.upk": 8
     },
     "baseline": 0
@@ -387,7 +387,7 @@
     "assets": {
       "amd64_nasync_com.personal.randomvideo_0.1.0.0006.upk": 11,
       "amd64_nasync_com.personal.randomvideo_0.1.0.0010.upk": 8,
-      "amd64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 25,
+      "amd64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 26,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0006.upk": 2,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0010.upk": 4,
       "arm64_nasync_com.personal.randomvideo_0.1.0.0011.upk": 16
@@ -464,8 +464,8 @@
   },
   "com.personal.ugosinstaller": {
     "assets": {
-      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 5,
-      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 6
+      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 7,
+      "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 7
     },
     "baseline": 0
   },
@@ -484,16 +484,16 @@
       "arm64_nasync_com.personal.ugstore_0.1.0.0031.upk": 9,
       "arm64_nasync_com.personal.ugstore_0.1.0.0032.upk": 13,
       "arm64_nasync_com.personal.ugstore_0.1.0.0034.upk": 11,
-      "arm64_nasync_com.personal.ugstore_0.1.0.0035.upk": 34
+      "arm64_nasync_com.personal.ugstore_0.1.0.0035.upk": 35
     },
     "baseline": 141
   },
   "com.personal.ugtheme": {
     "assets": {
       "amd64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 29,
-      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 63,
+      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 65,
       "arm64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 10,
-      "arm64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 22
+      "arm64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 23
     },
     "baseline": 0
   },
@@ -565,12 +565,12 @@
   },
   "com.wushuo.anirss": {
     "assets": {
-      "amd64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 1,
-      "amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 0,
-      "arm64_nasync_com.wushuo.anirss_4.0.1.0030.upk": 1,
-      "arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 0
+      "amd64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 2,
+      "amd64_nasync_com.wushuo.anirss_4.0.5.0032.upk": 0,
+      "arm64_nasync_com.wushuo.anirss_4.0.4.0031.upk": 1,
+      "arm64_nasync_com.wushuo.anirss_4.0.5.0032.upk": 0
     },
-    "baseline": 48
+    "baseline": 50
   },
   "com.xnkyn.p2peeproxy": {
     "assets": {
