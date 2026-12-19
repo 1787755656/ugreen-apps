@@ -104,13 +104,13 @@
       "display_name": "ass (ANI-RSS)",
       "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
       "homepage_url": "https://github.com/wushuo894/ani-rss",
-      "updated_at": "2026-12-17",
-      "version": "4.0.7",
-      "upk_version": "4.0.7.0034",
-      "release_tag": "ani-rss/v4.0.7",
+      "updated_at": "2026-12-19",
+      "version": "4.0.8",
+      "upk_version": "4.0.8.0035",
+      "release_tag": "ani-rss/v4.0.8",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.7/amd64_nasync_com.wushuo.anirss_4.0.7.0034.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.7/arm64_nasync_com.wushuo.anirss_4.0.7.0034.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk"
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
@@ -133,18 +133,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.7/amd64_nasync_com.wushuo.anirss_4.0.7.0034.upk",
-          "file_name": "amd64_nasync_com.wushuo.anirss_4.0.7.0034.upk",
-          "size": 101681238,
-          "sha256": "bd4d37b2a23bbdf12652ec21cbf4b43ff549c13594e00dc7e5575bc78101d94a"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
+          "file_name": "amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
+          "size": 101852465,
+          "sha256": "4ca5751f4355ad6bc70518a0c9de73b1df969cc18648c7d442a6848c4797b443"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.7/arm64_nasync_com.wushuo.anirss_4.0.7.0034.upk",
-          "file_name": "arm64_nasync_com.wushuo.anirss_4.0.7.0034.upk",
-          "size": 100023352,
-          "sha256": "54db8272650c40020e9851bbd25ed8fa79f1eb6cb7e16d5cdf387cd21b644565"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
+          "file_name": "arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
+          "size": 100195611,
+          "sha256": "8ed48c3fa178ebb33711ee56afd8820ec7254331ceddd62c5d11094dfaaa8d39"
         }
       ]
     },
@@ -1096,7 +1096,7 @@
       },
       "service_port": 5866,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/mook/com.personal.mook/rootfs_common/icon.png",
-      "download_count": 42,
+      "download_count": 43,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -2594,7 +2594,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 29,
+      "download_count": 30,
       "app_type": "native",
       "category": "system",
       "platforms": [
