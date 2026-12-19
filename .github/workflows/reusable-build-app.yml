@@ -1,0 +1,370 @@
+name: Reusable UGOS Pro App Build
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: "App slug (must have apps/<app>/ and scripts/apps/<app>/meta.env)"
+        required: true
+        type: string
+      version:
+        description: "Override version (empty for latest)"
+        required: false
+        type: string
+        default: ""
+      revision:
+        description: "Revision suffix, e.g. r2"
+        required: false
+        type: string
+        default: ""
+      event_name:
+        description: "Original trigger event name"
+        required: false
+        type: string
+        default: "workflow_dispatch"
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  # Pinned so a new ugcli release doesn't silently change packaging
+  # behavior for every app at once — bump deliberately when needed.
+  UGCLI_VERSION: "1.1.0.25"
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      project_version: ${{ steps.version.outputs.project_version }}
+      upstream_tag: ${{ steps.version.outputs.upstream_tag }}
+      release_tag: ${{ steps.tag.outputs.release_tag }}
+      should_build: ${{ steps.tag.outputs.should_build }}
+      build_num: ${{ steps.tag.outputs.build_num }}
+      project_dir: ${{ steps.meta.outputs.project_dir }}
+      file_prefix: ${{ steps.meta.outputs.file_prefix }}
+      release_title: ${{ steps.meta.outputs.release_title }}
+      arch_matrix: ${{ steps.meta.outputs.arch_matrix }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate app input
+        run: |
+          APP="${{ inputs.app }}"
+          if [ ! -d "apps/$APP" ]; then
+            echo "::error::App '$APP' not found in apps/ directory"
+            exit 1
+          fi
+          if [ ! -f "scripts/apps/$APP/meta.env" ]; then
+            echo "::error::App '$APP' has no scripts/apps/$APP/meta.env build contract"
+            exit 1
+          fi
+
+      - name: Resolve app metadata
+        id: meta
+        run: |
+          APP="${{ inputs.app }}"
+          source "scripts/apps/${APP}/meta.env"
+          echo "project_dir=${PROJECT_DIR}" >> "$GITHUB_OUTPUT"
+          echo "file_prefix=${FILE_PREFIX}" >> "$GITHUB_OUTPUT"
+          echo "release_title=${RELEASE_TITLE}" >> "$GITHUB_OUTPUT"
+          ARCH_MATRIX=$(echo "${SUPPORTED_ARCH:-amd64 arm64}" | tr ' ' '\n' | jq -R -s -c 'split("\n") | map(select(. != ""))')
+          echo "arch_matrix=${ARCH_MATRIX}" >> "$GITHUB_OUTPUT"
+          echo "Architectures: ${ARCH_MATRIX}"
+
+      - name: Get latest version
+        id: version
+        run: bash "scripts/apps/${{ inputs.app }}/get-latest-version.sh" "${{ inputs.version }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve release tag / build number
+        id: tag
+        run: |
+          bash scripts/ci/resolve-release-tag.sh \
+            "${{ inputs.app }}" \
+            "${{ steps.version.outputs.version }}" \
+            "${{ inputs.event_name }}" \
+            "${{ inputs.revision }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    needs: check-version
+    if: needs.check-version.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        arch: ${{ fromJson(needs.check-version.outputs.arch_matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache ugcli
+        id: ugcli-cache
+        uses: actions/cache@v6
+        with:
+          path: /usr/local/bin/ugcli
+          key: ugcli-linux-amd64-${{ env.UGCLI_VERSION }}
+
+      - name: Download ugcli
+        if: steps.ugcli-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fL -o /usr/local/bin/ugcli \
+            "https://osswaf.ugnas.com/pro/ugcli/download/ugcli-v${UGCLI_VERSION}-linux-amd64"
+          chmod +x /usr/local/bin/ugcli
+          ugcli --version
+
+      - name: Run app build.sh
+        env:
+          # build.sh 普遍要打 GitHub API 解析上游资产名。匿名调用是 IP 级
+          # 60/h 限流，runner 出口 IP 被别的任务用满就 403，jq 侧只会报
+          # "Cannot iterate over null"（smartdns-docker 改包名那次 amd64
+          # job 连试三次都这样挂掉，arm64 同时间却是好的）。给 token 后
+          # 上限 5000/h，且与 check-version 步的鉴权口径一致。
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash "scripts/apps/${{ inputs.app }}/build.sh" \
+            "${{ needs.check-version.outputs.version }}" \
+            "${{ matrix.arch }}"
+
+      - name: Update project.yaml version
+        run: |
+          PROJECT_DIR="${{ needs.check-version.outputs.project_dir }}"
+          PROJECT_VERSION="${{ needs.check-version.outputs.project_version }}"
+          YAML="$PROJECT_DIR/project.yaml"
+          # ugcli 只接受纯数字 x.y.z。上游 tag 里的 -RC1 / b2 / rc.4 等后缀
+          # 必须由各 app 的 get-latest-version.sh 先剥掉（smartdns-docker 曾把
+          # 48.5-RC1.0 写进来、直到 ugcli check 才失败）。在这里提前拦下，
+          # 报错直接指向出问题的版本脚本，而不是留到 check 阶段猜。
+          if ! printf '%s' "$PROJECT_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::project_version '${PROJECT_VERSION}' 不是合法的 x.y.z —— 检查 scripts/apps/${{ inputs.app }}/get-latest-version.sh 的归一化逻辑"
+            exit 1
+          fi
+          # In-place replace the `version:` line only — every other field
+          # (parameters, permissions, i18n, etc.) is left untouched.
+          sed -i -E "s/^version:.*/version: ${PROJECT_VERSION}/" "$YAML"
+          grep '^version:' "$YAML"
+
+      - name: ugcli check
+        run: |
+          cd "${{ needs.check-version.outputs.project_dir }}"
+          ugcli check
+
+      - name: ugcli pack
+        id: pack
+        run: |
+          PROJECT_DIR="${{ needs.check-version.outputs.project_dir }}"
+          cd "$PROJECT_DIR"
+          ugcli pack --arch "${{ matrix.arch }}" --build "${{ needs.check-version.outputs.build_num }}"
+          UPK_REL=$(find build_dir/pkgs/upk -name '*.upk' | head -1)
+          [ -n "$UPK_REL" ] || { echo "::error::no upk produced"; exit 1; }
+          # Path must be repo-root-relative (not relative to this step's own
+          # cd) — the "Upload artifact" step below is a separate run: block
+          # that starts back at the repo root by default.
+          UPK_PATH="$PROJECT_DIR/$UPK_REL"
+          echo "upk_path=$UPK_PATH" >> "$GITHUB_OUTPUT"
+          ls -lh "$UPK_REL"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: upk-${{ inputs.app }}-${{ matrix.arch }}
+          path: ${{ steps.pack.outputs.upk_path }}
+          retention-days: 1
+
+  release:
+    needs: [check-version, build]
+    if: needs.check-version.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: upk-${{ inputs.app }}-*
+          path: artifacts
+          # merge-multiple：只匹配到 1 个制品时（单架构应用，例如 octop 只有
+          # arm64），download-artifact 会把文件直接铺在 path 下而不是
+          # artifacts/<artifact-name>/ —— 那样下面的子目录 glob 就一个都匹配不到，
+          # release 步骤会以 "no matches found" 失败。合并成一层就与制品数量无关。
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APP="${{ inputs.app }}"
+          RELEASE_TAG="${{ needs.check-version.outputs.release_tag }}"
+          VERSION="${{ needs.check-version.outputs.version }}"
+          # 上游版本号可能比 project.yaml 的 x.y.z 多一段（qbittorrent 就是），
+          # 从 changelog 里找小节时两个都试一遍
+          PROJECT_VERSION="${{ needs.check-version.outputs.project_version }}"
+          UPSTREAM_TAG="${{ needs.check-version.outputs.upstream_tag }}"
+          TITLE="${{ needs.check-version.outputs.release_title }} ${VERSION} for UGOS Pro"
+          BUILD_NUM="${{ needs.check-version.outputs.build_num }}"
+
+          # shellcheck disable=SC1090
+          source "scripts/apps/${APP}/meta.env"
+
+          # 只认 "-r<数字>" 结尾的真正修订 tag（如 v1.2.3-r2）。用 *-r* 会把
+          # 上游版本自带的 -rc.4 这类预发布后缀误判成修订版（deepseek-harness
+          # 的 release 曾因此带上误导性的"需先卸载再重新安装"）。
+          if [[ "$RELEASE_TAG" =~ -r[0-9]+$ ]]; then
+            REVISION_NOTE=$'\n\n- **打包修订**: '"${RELEASE_TAG##*-}"$'\n- 如果当前安装的版本运行正常，无需更新此修订版；需先卸载再重新安装。'
+          else
+            REVISION_NOTE=""
+          fi
+
+          # 拉取上游 GitHub Release 正文（changelog / 更新内容）
+          UPSTREAM_BODY=""
+          UPSTREAM_LINK=""
+          if [ -n "${UPSTREAM_GITHUB:-}" ]; then
+            TAG_CANDIDATE="${UPSTREAM_TAG:-}"
+            if [ -z "$TAG_CANDIDATE" ]; then
+              TAG_CANDIDATE="v${VERSION}"
+            fi
+            UPSTREAM_BODY=$(bash scripts/ci/fetch-upstream-notes.sh "$UPSTREAM_GITHUB" "$TAG_CANDIDATE" || true)
+            UPSTREAM_LINK="https://github.com/${UPSTREAM_GITHUB}/releases/tag/${TAG_CANDIDATE}"
+            # 若 tag 实际无 v 前缀，链接仍可点到 releases 列表
+            if [ -z "$UPSTREAM_BODY" ]; then
+              # 再试一次用 version 本身
+              UPSTREAM_BODY=$(bash scripts/ci/fetch-upstream-notes.sh "$UPSTREAM_GITHUB" "$VERSION" || true)
+            fi
+            # 上游那个 tag 的 Release 页并不一定存在（拿不到正文基本就说明不存在），
+            # 与其放个 404 链接，不如不放。
+            if [ -z "$UPSTREAM_BODY" ]; then
+              UPSTREAM_LINK=""
+            fi
+          fi
+
+          # 有些上游根本不发 Release、也不打 tag，更新说明只写在仓库的 CHANGELOG.md 里
+          # （magicpush 就是）。这时按版本号从那个文件里切出对应小节。
+          NOTES_SOURCE_LINK=""
+          if [ -z "$UPSTREAM_BODY" ] && [ -n "${CHANGELOG_URL:-}" ]; then
+            UPSTREAM_BODY=$(bash scripts/ci/fetch-changelog-section.sh "$CHANGELOG_URL" "$VERSION" || true)
+            if [ -z "$UPSTREAM_BODY" ] && [ "$VERSION" != "${PROJECT_VERSION:-}" ]; then
+              # 上游版本号可能比 x.y.z 多一段，changelog 里写的是短的那个
+              UPSTREAM_BODY=$(bash scripts/ci/fetch-changelog-section.sh "$CHANGELOG_URL" "${PROJECT_VERSION}" || true)
+            fi
+            if [ -n "$UPSTREAM_BODY" ]; then
+              NOTES_SOURCE_LINK="${CHANGELOG_HTML_URL:-$CHANGELOG_URL}"
+            fi
+          fi
+
+          NOTES_FILE=$(mktemp)
+          {
+            echo "## 绿联 UGOS Pro 打包"
+            echo ""
+            echo "- **上游版本**: \`${VERSION}\`"
+            echo "- **ugcli build 号**: \`${BUILD_NUM}\`"
+            if [ -n "${UPSTREAM_GITHUB:-}" ]; then
+              echo "- **上游仓库**: https://github.com/${UPSTREAM_GITHUB}"
+              if [ -n "${UPSTREAM_LINK}" ]; then
+                echo "- **上游 Release**: ${UPSTREAM_LINK}"
+              fi
+            fi
+            if [ -n "${HOMEPAGE_URL:-}" ]; then
+              echo "- **主页**: ${HOMEPAGE_URL}"
+            fi
+            printf '%s\n' "$REVISION_NOTE"
+            echo ""
+            echo "### 安装"
+            echo ""
+            echo "应用中心 → 手动安装 → 选择对应架构的 \`.upk\`（需绿联开发者授权 \`ugdev.sig\`）。"
+            echo ""
+            if [ -n "$UPSTREAM_BODY" ]; then
+              echo "---"
+              echo ""
+              echo "## 上游更新内容"
+              echo ""
+              # 保持上游 markdown 原样
+              printf '%s\n' "$UPSTREAM_BODY"
+              echo ""
+              if [ -n "$NOTES_SOURCE_LINK" ]; then
+                echo "_以上摘自上游更新日志：${NOTES_SOURCE_LINK}_"
+                echo ""
+              fi
+            else
+              echo "---"
+              echo ""
+              echo "## 上游更新内容"
+              echo ""
+              if [ -n "${CHANGELOG_HTML_URL:-}${CHANGELOG_URL:-}" ]; then
+                echo "_未能从上游更新日志中找到 \`${VERSION}\` 这一节，请直接查看：${CHANGELOG_HTML_URL:-$CHANGELOG_URL}_"
+              elif [ -n "${UPSTREAM_GITHUB:-}" ]; then
+                echo "_未能自动获取该版本的 Release 说明，请到上游仓库查看：https://github.com/${UPSTREAM_GITHUB}/releases_"
+              else
+                echo "_此应用无 GitHub Release 说明源（或未配置 UPSTREAM_GITHUB）。_"
+              fi
+              echo ""
+            fi
+          } > "$NOTES_FILE"
+
+          echo "---- release notes preview ----"
+          head -n 80 "$NOTES_FILE" || true
+
+          # 制品已由 merge-multiple 合并到 artifacts/ 一层（单架构应用也一样）
+          UPKS=$(find artifacts -name '*.upk' -type f)
+          if [ -z "$UPKS" ]; then
+            echo "::error::artifacts/ 里没有 .upk —— 上游 build 产物没传上来" >&2
+            find artifacts -maxdepth 2 >&2 || true
+            exit 1
+          fi
+          echo "---- assets ----"
+          printf '%s\n' "$UPKS"
+
+          # shellcheck disable=SC2086
+          gh release create "$RELEASE_TAG" \
+            --title "$TITLE" \
+            --notes-file "$NOTES_FILE" \
+            $UPKS
+
+      - name: Cleanup old revisions and versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APP="${{ inputs.app }}"
+          VERSION="${{ needs.check-version.outputs.version }}"
+          RELEASE_TAG="${{ needs.check-version.outputs.release_tag }}"
+          # 每个应用只保留最近 2 个上游版本（-rN 修订版归到各自的基础版本下）。
+          # 每个包都上百 MB，留太多纯粹占空间；要装旧版可以用 workflow_dispatch
+          # 指定 version 重新构建。
+          MAX_VERSIONS=2
+          BASE_TAG="${APP}/v${VERSION}"
+
+          # Delete other revisions of the exact same version (keep only the
+          # one just published).
+          OLD_REV_TAGS=$(gh release list --limit 1000 --json tagName \
+            | jq -r --arg base "$BASE_TAG" --arg current "$RELEASE_TAG" \
+              '.[] | .tagName | select((. == $base or (startswith($base + "-r"))) and . != $current)')
+          for tag in $OLD_REV_TAGS; do
+            echo "Deleting superseded revision: $tag"
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done
+
+          # Keep only the most recent MAX_VERSIONS distinct upstream
+          # versions (grouping -rN revisions under their base version).
+          TAGS_TO_DELETE=$(gh release list --limit 1000 --json tagName,publishedAt \
+            | jq -r --arg prefix "${APP}/v" --argjson max "$MAX_VERSIONS" '
+              [.[] | select(.tagName | startswith($prefix))]
+              | map(. + {base_version: (.tagName | sub("-r[0-9]+$"; ""))})
+              | group_by(.base_version)
+              | map({latest: (map(.publishedAt) | sort | last), tags: map(.tagName)})
+              | sort_by(.latest) | reverse
+              | .[$max:]
+              | map(.tags[]) | .[]
+            ')
+          for tag in $TAGS_TO_DELETE; do
+            echo "Deleting old version: $tag"
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done

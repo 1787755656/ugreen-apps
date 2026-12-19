@@ -1,0 +1,47 @@
+name: Refresh App Catalog
+
+# 生成仓库根的 store.json（商店目录源）。
+# 触发后只改 store.json 与下载计数 —— 不命中 build-apps.yml 的 paths，不会引发构建循环。
+
+on:
+  workflow_run:
+    workflows: ["Build UGOS Pro App Packages"]
+    types: [completed]
+  schedule:
+    - cron: "10 8 * * *"   # 每日构建（08:00 UTC）之后跑一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate store.json
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/catalog/generate-catalog.py
+
+      - name: Commit (if changed)
+        run: |
+          # download-counts.json 是下载计数的持久化状态（资产被 release 清理时
+          # 计数折进 baseline），必须和 store.json 一起提交，否则清理折算不落库。
+          if git diff --quiet store.json scripts/catalog/download-counts.json; then
+            echo "catalog unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store.json scripts/catalog/download-counts.json
+          git commit -m "chore: refresh catalog [skip ci]"
+          git push

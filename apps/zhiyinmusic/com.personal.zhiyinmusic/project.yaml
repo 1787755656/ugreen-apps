@@ -1,0 +1,254 @@
+# ============================================================
+# 知音音乐（Zhiyin Music）— UGOS Pro 原生应用
+#
+# 上游：Docker 镜像 qwex333/zhiyin-music:0.8.1
+#       （Rust + Axum + SQLite + TagLib，自带前端、JWT 登录和 Subsonic API）
+# 本工程把它从容器里解出来打成原生应用，**上游二进制一个字节都没改**——
+# 所有沙箱适配都在 launcher/（一个 Go 管理壳）里。
+#
+# 改动前务必先读的注释：
+#   launcher/config.go   —— config.toml 是相对 cwd 解析的，以及哪几个键归我们管
+#   launcher/env.go      —— 那几个环境变量分别在填哪个坑
+#   launcher/datadir.go  —— 「配置文件夹」怎么选、换目录时数据怎么搬（别绕过它直接改 Data）
+#   scripts/build.sh 顶部 —— 上游产物是从哪个镜像 digest 里解出来的
+# ============================================================
+
+spec_version: "2.1"
+
+app_id: com.personal.zhiyinmusic
+
+# 跟随上游镜像 tag。build.sh 会从主程序的 ELF 里 grep 出版本串核对。
+version: 0.8.1
+
+# 上游两个架构都发了镜像，主程序直接取用，不用自己编译。
+# 其余随包的东西（ffmpeg/ffprobe/curl/libtag/libstdc++）也都按架构各取一份，
+# 构建脚本会断言包里每个 ELF 的架构都对。
+support_arch:
+  - amd64
+  - arm64
+
+# 手机上是重要场景：既能用浏览器开网页版，也能用音流/Symfonium 这类
+# Subsonic 客户端直连（见下面 open_type 那段）。
+supports:
+  - app
+  - pc
+
+# 起的是 Go 管理壳，不是上游二进制 —— 它要在 exec 之前生成 config.toml
+# （上游几乎所有配置都只认这个文件，而默认值里的 /data、/covers、/app/web
+# 在绿联沙箱里都不存在或不可写），并把 PATH / LD_LIBRARY_PATH / TMPDIR 摆好。
+# project.yaml 没有"设置环境变量"这种字段，只能由管理壳来做。
+#
+# 管理壳最后用 syscall.Exec 把自己换成上游进程（pid 不变），
+# 所以 systemd 盯的 MainPID、SIGTERM、日志重定向全都直接落在上游身上。
+start_cmd: bin/zhiyin-launcher --port=28085
+
+# 上游自己监听的端口，浏览器和 Subsonic 客户端直连。
+#
+# ⚠ 上游默认是 8080，【故意没有照抄】：用户很可能已经在同一台 NAS 上跑着
+#   Docker 版的知音音乐，那边发布的就是 8080。原生应用抢不到，起来就退，
+#   应用中心只显示"未启动"。也没用 28080 —— 那个被同一批打包的 qBittorrent
+#   占了。管理壳在 exec 之前会自己探一次端口，撞上了会在日志里点名说明。
+port: 28085
+
+# inner：走 UGOS 网关打开，网关终结 HTTPS、把 HTTP 转发给应用端口。
+#
+# ⚠ 为什么从 tab 改成 inner（2026-10）：应用本身只 serve HTTP，不提供 HTTPS。
+#   用 HTTPS 访问 UGOS 的用户，应用中心会把 tab 类应用也拼成
+#   https://<IP>:28085 去打开 → 应用不响应 HTTPS，直接打不开。inner 让浏览器
+#   只跟网关打交道（https://<NAS>/pkg/com.personal.zhiyinmusic/...），由网关把
+#   请求转发给应用，应用侧全程 HTTP，问题消失。
+#
+# ⚠ inner 的代价（网关只反代 proxy_path 那一个前缀，其余走 www/ 静态）：
+#   ① 前端必须铺进 www/ —— build.sh 已把上游 app/web 拷进 rootfs_common/www，
+#      否则根路径只会 serve 占位页。
+#   ② Subsonic 客户端的 /rest 前缀不在 proxy_path 内 → 走 inner 后 Subsonic
+#      直连（音流 / Symfonium / DSub）失效；Web 播放器走 /api 不受影响。
+#   ③ 网关全局 client_max_body_size 20m，大文件上传会 413。
+#   ④ 网关静态 serve 无 SPA fallback，BrowserRouter 子路径刷新会 404
+#      （首次进入 / 正常，应用内跳转正常）。
+#   这些代价可接受时再用 inner；若 Subsonic 直连是刚需，改回 tab 并改用
+#   http 访问 UGOS（或关掉 NAS 的强制 HTTPS）。
+proxy_path: api
+
+open_type: inner
+
+# 这是给全家人用的音乐播放器，不是管理工具，普通用户也该看到图标。
+# （注意 only_admin 管的只是桌面图标对谁显示，本来也挡不住端口。）
+only_admin: false
+
+tag_types:
+  - media
+
+depend_fw_version: 1.13.0.0000
+
+# 装完之后想再加/换音乐目录走这条。
+allow_add_access_path: true
+
+support_migration: true
+
+# 【权限：只要联网这一条】
+#
+# - NETWORK.ACCESS_INTERNET 是【必须的】，这个应用有两个功能真的要出公网：
+#     刮削（从网易云 / QQ 音乐 / 酷狗 / 酷我 / 咪咕 抓元数据、封面、歌词）；
+#     STRM 网盘直链（阿里云盘等的音频流，代理或重定向）。
+#   零权限沙箱只放行私网，这两样会全部超时失败。
+#   代价要知道：声明之后 unit 里那两行 IPAddressDeny=any / IPAddressAllow=私网
+#   会整个消失，也就是不再有任何 IP 过滤。
+#
+# - 不需要 SYSTEM.EXEC_SYSTEM_COMMAND：管理壳 exec 的是包内自带的主程序，
+#   主程序再 spawn 的 ffmpeg / ffprobe / curl 也都在包内，全是绝对路径或
+#   PATH 首位命中，不经过 shell。沙箱里没有 seccomp，execve 本身不受限；
+#   那条权限的全部作用是把 /bin /usr/bin 挂进来，我们一步都不碰。
+#   （而且就算挂进来也没用：那份白名单里根本没有 ffmpeg 和 curl。）
+permissions:
+  - NETWORK.ACCESS_INTERNET
+
+# 【两个参数：音乐文件夹 + 配置文件夹】
+#
+# ⚠ 刻意【不做】"安装时设置管理员账号密码"：上游首次打开就有引导页让用户创建管理员，
+#   再加一份安装参数是画蛇添足 —— 而且首启参数是空的，那份参数注定要到第二次启动
+#   才生效，反而制造出"我明明在安装时填了却没用"的困惑。
+parameters:
+  # 在安装对话框里选一次，既拿到路径、又顺带把目录授权进沙箱
+  # （平台把 path 型参数写进 path_permissions 表 → unit 的 BindPaths=）。
+  #
+  # ⚠ 不设 required：全新安装/升级后【第一次启动读到的参数是空的】——
+  #   平台先起服务、2~3 秒后才写 <appid>.env 和 unit。留空能装、
+  #   读到空值不报错，用户重启一次就用上了。
+  #
+  # ⚠ 两个参数选的目录【不能互相嵌套】：父子目录同时出现在参数里时，平台反而
+  #   【不会】授权父目录（父目录在沙箱里退化成只剩已授权子目录的合成视图），
+  #   表现是"音乐突然全没了"。管理壳启动时会检测并点名警告，但文案里也得写清楚。
+  - key: ZHIYIN_MUSIC_PATHS
+    type: path
+    multi: true
+    max_values_count: 8
+    changeable: true
+    required: false
+    i18n:
+      zh-CN:
+        name: 音乐文件夹
+        description: >-
+          存放音乐的文件夹，可以选多个。选中的同时这些目录就被授权给本应用读写了，
+          应用会自动把它们加进扫描目录。留空也能装，装好后在应用中心
+          「停止 → 启动」一次再来补选。之后在这里去掉某个目录，它也会被移出扫描范围；
+          你在应用内自己添加的目录不受影响。
+          注意：别选在下面「配置文件夹」里面（或把它选在这里面）——
+          父子目录同时被选中时平台不会授权父目录，可能扫不到音乐。
+      en-US:
+        name: Music folders
+        description: >-
+          Folders holding your music; several are allowed. Picking them here also
+          grants this app read/write access, and they are added to the scan list
+          automatically. May be left empty — add them later, then stop and start
+          the app once.
+          Do not pick a folder inside the config folder below (or put the config
+          folder inside one of these): when a parent and a child are both
+          selected the platform does not grant the parent.
+
+  # 配置文件夹 = 应用自己的数据目录。config.toml、db.sqlite、封面库、pepper 都在里面。
+  # 不给这个参数的话，它们只能待在 /volume1/@appdata/<appid> —— 用户在文件管理器里
+  # 看不见、也备份不了，想换块盘更无从下手（和 OpenList 的「数据目录」同一个思路）。
+  #
+  # ⚠ 换目录这件事由管理壳负责搬迁（launcher/datadir.go）：复制 → 校验 → 把旧数据
+  #   挪进 .migrated-<时间戳>/。这里只声明参数，别指望平台帮你搬。
+  - key: ZHIYIN_DATA_DIR
+    type: path
+    multi: false
+    changeable: true
+    required: false
+    i18n:
+      zh-CN:
+        name: 配置文件夹
+        description: >-
+          应用自己的东西都放这里：config.toml、曲库数据库、封面库，以及 Subsonic
+          客户端的密码密钥。选好即完成授权。留空也可以 —— 数据就留在应用自己的
+          数据目录里（文件管理器里看不到，卸载时一起删掉）。之后改到别的文件夹，
+          下次启动会把老数据自动搬过去，旧目录里的副本不删，确认没问题再自己清理。
+          备份这一个文件夹，曲库索引、封面和登录态就都保住了。
+          注意：别选音乐文件夹本身，也别和它互相包含。
+      en-US:
+        name: Config folder
+        description: >-
+          Everything the app owns lives here: config.toml, the library database,
+          cover art and the Subsonic password pepper. Picking a folder also
+          grants access. Leaving it empty is fine — data stays in the app's own
+          data directory (hidden from File Manager, removed on uninstall).
+          Change it later and the old data is copied over on the next start; the
+          old copy is kept, delete it yourself once you are happy. Backing up
+          this one folder keeps the library index, covers and logins.
+          Do not pick your music folder, or nest it with one.
+
+# 上游在 GitHub 上是 MIT 许可证，但那个仓库里【只有文档和配置示例，没有 Rust
+# 源码】—— 实际发布形式只有 Docker 镜像。这两个字段指向上游仓库，
+# 那是目前能提供的唯一权威出处。
+#
+# ⚠ 想拿去上架应用中心的话，这一条大概率过不了审：审核要求开源软件给出
+#   真实可获取的源码地址。先联系上游作者拿授权或让他把源码放出来。
+license_agreement_link:
+  - https://github.com/qwex888/zhiyin-music/blob/main/LICENSE
+
+source_code_link:
+  - https://github.com/qwex888/zhiyin-music
+
+technical_support_link:
+  - https://github.com/qwex888/zhiyin-music/issues
+
+i18n:
+  zh-CN:
+    name: 知音音乐
+    description: >-
+      把 NAS 上的音乐做成一个自己的流媒体服务。
+
+      选好音乐文件夹后自动扫描，读取内嵌标签、封面和歌词，按艺术家、专辑归档，
+      支持 MP3 / FLAC / WAV / M4A / OGG / OPUS / APE。可以从网易云、QQ 音乐、
+      酷狗、酷我、咪咕刮削元数据和封面，也能按播放历史给出推荐。
+
+      除了网页版，它还提供一层 Subsonic API：手机上用音流、Symfonium、DSub
+      这类客户端填上 NAS 地址和账号就能直接听，不必开着浏览器。
+
+      网页版和 API 都在 28085 端口上：浏览器打开 http://<NAS 的 IP>:28085，
+      Subsonic 客户端的服务器地址也填同一个。
+
+      播放支持无缝拖动和多档音质（128k / 192k / 320k / 无损），转码由应用自带的
+      ffmpeg 完成。另外支持 .strm 网盘直链文件，把阿里云盘等网盘里的音乐
+      一并纳入音乐库。
+
+      ⚠ 装完之后请到应用中心把本应用「停止」再「启动」一次，否则会扫不到文件。
+      平台是先把服务起起来、两三秒后才写入安装参数和你选的文件夹授权的，
+      首次启动那一次读不到这些值；重启一次它们才生效，音乐才会出现在曲库里。
+
+      ⚠ 本应用的端口在局域网上直接可达（Subsonic 客户端正是靠这个直连），
+      装好后请立刻打开应用，在首次进入的引导页里把管理员账号创建掉。
+    # author 是【应用开发者】，填上游作者；official 是他的项目地址。
+    # 打包成绿联应用的是 publisher，那才是我。
+    author: qwex888
+    official: https://github.com/qwex888/zhiyin-music
+    publisher: 穿斯帕沃特
+    publisher_link: https://club.ugnas.com/home.php?mod=space&uid=10131
+  en-US:
+    name: Zhiyin Music
+    description: >-
+      Turns the music on your NAS into your own streaming service.
+
+      Point it at your music folders and it scans them, reading embedded tags,
+      cover art and lyrics and filing everything by artist and album (MP3, FLAC,
+      WAV, M4A, OGG, OPUS, APE). Metadata and covers can be scraped from Chinese
+      music services, and it recommends tracks from your listening history.
+
+      The web UI and API listen on port 28085; a Subsonic API on the same port
+      lets phone apps such as Symfonium or DSub connect straight to your NAS.
+
+      Playback supports seeking and quality tiers (128k / 192k / 320k /
+      lossless) via the bundled ffmpeg, plus .strm cloud-drive files.
+
+      Please stop and start the app once in App Center after installing,
+      otherwise nothing will be scanned — the install parameters and folder
+      grants are only written a few seconds after the service starts.
+
+      Note: that port is reachable from your LAN, so open the app right after
+      installing and create the admin account on the first-run page.
+    author: qwex888
+    official: https://github.com/qwex888/zhiyin-music
+    publisher: 穿斯帕沃特
+    publisher_link: https://club.ugnas.com/home.php?mod=space&uid=10131

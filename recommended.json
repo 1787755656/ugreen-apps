@@ -1,0 +1,24 @@
+{
+  "apps": [
+    {
+      "name": "com.personal.atou.ugstoreadmin",
+      "app_type": "native",
+      "display_name": "三方应用商店",
+      "description": "面向 UGOS Pro 的第三方应用商店：浏览、安装、更新社区源里的原生应用，全程走系统应用中心的正式安装通道。支持开发者门户、荣誉头衔与兑换码，数据只保存在自己的 NAS 上。",
+      "source_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=7800",
+      "github_repo": "1787755656/ugreen-apps",
+      "latest_version": "0.2.0",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "name": "com.personal.ugosinstaller",
+      "app_type": "native",
+      "display_name": "本地安装器",
+      "description": "把本机 .upk 交给系统应用中心安装/更新的本地安装器：不接应用源、不访问互联网，只与本机 UGOS 网关通信；商店可选“使用本地安装器”模式，由它持有管理员凭据执行安装。",
+      "source_url": "https://club.ugnas.com/forum.php?mod=viewthread&tid=7800",
+      "github_repo": "1787755656/ugreen-apps",
+      "latest_version": "0.1.0",
+      "updated_at": "2026-12-13"
+    }
+  ]
+}

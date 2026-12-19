@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樱花FRP 启动器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+         background:#f5f6f8; color:#1f2937; }
+  .wrap { max-width:640px; margin:28px auto; padding:0 16px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:#6b7280; font-size:13px; margin:0 0 18px; }
+  .card { background:#fff; border-radius:12px; padding:16px 18px; margin-bottom:14px;
+          box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card h2 { font-size:14px; margin:0 0 12px; color:#374151; }
+  .row { display:flex; align-items:center; gap:8px; font-size:13px; color:#4b5563; margin-bottom:7px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#9ca3af; flex:none; }
+  .dot.on { background:#22c55e; } .dot.warn { background:#f59e0b; } .dot.off { background:#ef4444; }
+  label.f { display:block; font-size:12px; color:#6b7280; margin:12px 0 4px; }
+  input[type=text],input[type=password] { width:100%; padding:9px 11px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; }
+  input:focus { outline:none; border-color:#6366f1; }
+  .hint { font-size:11px; color:#9ca3af; margin-top:3px; line-height:1.6; }
+  button { font-family:inherit; cursor:pointer; border:none; border-radius:8px; font-size:14px; padding:9px 15px; }
+  .primary { background:#4338ca; color:#fff; }
+  .open { background:#0ea5e9; color:#fff; width:100%; margin-top:6px; font-weight:600; }
+  .msg { font-size:13px; margin-top:9px; min-height:16px; }
+  .msg.ok { color:#16a34a; } .msg.err { color:#dc2626; }
+  code { background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+  .tn { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #f1f1f1; }
+  .tn:first-child { border-top:none; }
+  .tn .info { flex:1; min-width:0; }
+  .tn .name { font-size:14px; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .tn .meta { font-size:11px; color:#9ca3af; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .access { font-size:12px; color:#4b5563; margin-top:3px; display:flex; align-items:center; gap:6px; }
+  .access code { background:#f1f5f9; color:#0f172a; padding:1px 6px; border-radius:4px; overflow:hidden; text-overflow:ellipsis; }
+  .copy { background:#eef2ff; color:#4338ca; border:none; border-radius:5px; padding:2px 8px; font-size:11px; flex:none; }
+  .badge { font-size:10px; background:#eef2ff; color:#4338ca; padding:1px 6px; border-radius:4px; font-weight:600; text-transform:uppercase; }
+  .muted { color:#9ca3af; font-size:12px; }
+  .sw { position:relative; width:42px; height:24px; flex:none; }
+  .sw input { display:none; }
+  .sw span { position:absolute; inset:0; background:#d1d5db; border-radius:999px; transition:.2s; }
+  .sw span::after { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .sw input:checked + span { background:#4338ca; }
+  .sw input:checked + span::after { transform:translateX(18px); }
+  .sw input:disabled + span { opacity:.45; cursor:not-allowed; }
+  .chk { font-size:13px; color:#4b5563; display:flex; align-items:center; gap:6px; margin:6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>樱花FRP 启动器</h1>
+  <p class="sub">内网穿透管理 · natfrp-service</p>
+
+  <div class="card">
+    <div class="row"><span id="run-dot" class="dot"></span><span id="run-text">检查服务状态…</span></div>
+    <div class="row"><span id="acct-text" class="muted">账号信息加载中…</span></div>
+    <div class="row"><span id="traffic-text" class="muted"></span></div>
+    <button class="open" onclick="openWebUI()">打开樱花 Web UI（高级设置 / 实时日志）→</button>
+    <p class="hint">新标签用 https 打开 <code id="webui-url"></code>，首次需信任一次自签名证书。</p>
+  </div>
+
+  <div class="card" id="plans-card" style="display:none">
+    <h2>流量包</h2>
+    <div id="plans"></div>
+  </div>
+
+  <div class="card" id="tunnels-card">
+    <h2>我的隧道</h2>
+    <div id="tunnels"><p class="muted">加载中…</p></div>
+    <p class="hint">「本机自启」= 该隧道在这台 NAS 上开机自动连接（改动会重启服务生效）。即时启停 / 实时日志请用上面的 Web UI。</p>
+  </div>
+
+  <div class="card">
+    <h2>访问密钥 / Web UI 密码</h2>
+    <label class="f">访问密钥（natfrp.com 获取，隧道列表靠它拉取）</label>
+    <input id="token" type="text" placeholder="留空则不修改" autocomplete="off">
+    <label class="f">Web UI 登录密码（至少 8 位）</label>
+    <input id="pass" type="password" placeholder="留空则不修改，默认 admin888" autocomplete="new-password">
+    <div style="margin-top:12px"><button class="primary" onclick="saveConfig()">保存并重启服务</button></div>
+    <div id="cfg-msg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>远程管理（natfrp.com/remote/v2）</h2>
+    <div class="chk"><label class="sw"><input type="checkbox" id="rm-enabled" onchange="saveRemote()"><span></span></label> 启用远程管理</div>
+    <div class="chk"><input type="checkbox" id="rm-config" onchange="saveRemote()"> 允许远程修改配置</div>
+    <div class="chk"><input type="checkbox" id="rm-update" onchange="saveRemote()"> 允许远程更新</div>
+    <p id="rm-warn" class="hint" style="color:#b45309"></p>
+    <p class="hint">端对端加密密码请在樱花 Web UI 里「设置密码」（点上方按钮进入）——该密码由 natfrp 内部按 SHA256×10000 派生成密钥，无法在外部代设。设好密码后，此处的「启用」开关即可用；之后在 <code>natfrp.com/remote/v2</code> 用该密码连接本机。</p>
+    <div id="rm-msg" class="msg"></div>
+  </div>
+</div>
+
+<script>
+let ST = {};
+function webuiURL(){ return 'https://' + location.hostname + ':' + (ST.webui_port||7102); }
+function openWebUI(){ window.open(webuiURL(), '_blank'); }
+function api(path, opts){ return fetch(path, opts); }
+async function jget(path){ const r = await fetch(path); if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||('错误 '+r.status)); return r.json(); }
+
+async function refresh(){
+  try {
+    ST = await jget('/api/status');
+    document.getElementById('webui-url').textContent = webuiURL();
+    setDot('run', ST.natfrp_running?'on':'off', ST.natfrp_running?'服务运行中':'服务未运行');
+    // Remote management: the E2E password must be set (in natfrp's Web UI)
+    // BEFORE it can be enabled — so gate the toggle on remote_key_set.
+    const en = document.getElementById('rm-enabled');
+    en.checked = !!ST.remote_enabled;
+    document.getElementById('rm-config').checked = !!ST.remote_allow_config;
+    document.getElementById('rm-update').checked = !!ST.remote_allow_update;
+    document.getElementById('rm-warn').textContent = ST.remote_key_set
+      ? ''
+      : '⚠ 还没设置远程管理密码。打开开关会提示并跳转樱花 Web UI 去设置。';
+  } catch(e){ setDot('run','off','无法连接启动器服务'); }
+  loadAccount(); loadPlans(); loadTunnels();
+}
+function setDot(id, cls, text){
+  document.getElementById(id+'-dot').className = 'dot ' + cls;
+  document.getElementById(id+'-text').textContent = text;
+}
+
+function fmtBytes(n){
+  n = Number(n)||0;
+  const u = ['B','KB','MB','GB','TB','PB']; let i=0;
+  while(n>=1024 && i<u.length-1){ n/=1024; i++; }
+  return (i===0? n : n.toFixed(2)) + ' ' + u[i];
+}
+function fmtDate(ts){ if(!ts) return ''; const d=new Date(ts*1000); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+async function loadAccount(){
+  const el = document.getElementById('acct-text'), tel = document.getElementById('traffic-text');
+  if (!ST.token_set){ el.className='muted'; el.textContent = '未设置访问密钥（在下方填入以拉取隧道）'; tel.textContent=''; return; }
+  try {
+    const u = await jget('/api/account');
+    el.className=''; el.textContent = '账号：' + (u.name||'-') + (u.speed ? ('　限速 ' + u.speed) : '');
+    if (Array.isArray(u.traffic) && u.traffic.length===2){
+      const used=u.traffic[0], total=u.traffic[1], remain=Math.max(0,total-used);
+      tel.className=''; tel.innerHTML = '流量　剩余 <b>'+fmtBytes(remain)+'</b>　·　已用 '+fmtBytes(used)+' / 共 '+fmtBytes(total);
+    } else { tel.textContent=''; }
+  } catch(e){ el.className='muted'; el.textContent = '账号信息获取失败：' + e.message; tel.textContent=''; }
+}
+
+async function loadPlans(){
+  const card = document.getElementById('plans-card'), box = document.getElementById('plans');
+  if (!ST.token_set){ card.style.display='none'; return; }
+  try {
+    const plans = await jget('/api/dataplans');
+    if (!plans.length){ card.style.display='none'; return; }
+    box.innerHTML = plans.map(p =>
+      '<div class="tn"><div class="info"><div class="name"><span>'+esc(p.name||'流量包')+'</span></div>'+
+      '<div class="meta">剩余 '+fmtBytes(p.remaining)+' / 共 '+fmtBytes(p.total)+(p.end_time?('　·　到期 '+fmtDate(p.end_time)):'')+'</div></div></div>'
+    ).join('');
+    card.style.display='';
+  } catch(e){ card.style.display='none'; }
+}
+
+async function loadTunnels(){
+  const box = document.getElementById('tunnels');
+  if (!ST.token_set){ box.innerHTML = '<p class="muted">设置访问密钥后显示隧道列表</p>'; return; }
+  try {
+    const list = await jget('/api/tunnels');
+    if (!list.length){ box.innerHTML = '<p class="muted">账号下暂无隧道（可在樱花 Web UI 或官网创建）</p>'; return; }
+    box.innerHTML = '';
+    for (const t of list){
+      const div = document.createElement('div'); div.className='tn';
+      const online = t.online ? '<span class="dot on"></span>' : '<span class="dot off"></span>';
+      div.innerHTML =
+        '<div class="info"><div class="name">' + online + '<span>' + esc(t.name) + '</span><span class="badge">' + esc(t.type) + '</span></div>' +
+        '<div class="meta">' + esc(t.node_name||('节点'+t.node)) + (t.node_online ? '' : ' · 节点离线') + ' · ' + esc(t.local_ip) + ':' + t.local_port + (t.remote ? (' → ' + esc(t.remote)) : '') + '</div>' +
+        (t.access ? ('<div class="access">访问 <code>' + esc(t.access) + '</code> <button class="copy" onclick="copyAccess(this)">复制</button></div>') : '') +
+        '</div>' +
+        '<label class="sw"><input type="checkbox" ' + (t.auto_start?'checked':'') + ' onchange="toggleAuto(' + t.id + ', this)"><span></span></label>';
+      box.appendChild(div);
+    }
+  } catch(e){ box.innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
+}
+
+async function toggleAuto(id, cb){
+  cb.disabled = true;
+  try {
+    const r = await api('/api/tunnel/autostart', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id, enabled:cb.checked})});
+    if(!r.ok) throw new Error();
+  } catch(e){ cb.checked = !cb.checked; }
+  finally { cb.disabled = false; }
+}
+
+async function saveConfig(){
+  const token = document.getElementById('token').value.trim();
+  const pass = document.getElementById('pass').value;
+  const body = {}; if(token) body.token=token; if(pass) body.webui_pass=pass;
+  const msg = document.getElementById('cfg-msg');
+  if(!Object.keys(body).length){ msg.className='msg err'; msg.textContent='没有要保存的改动'; return; }
+  msg.className='msg'; msg.textContent='保存中，正在重启服务…';
+  try {
+    const r = await api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||'保存失败');
+    msg.className='msg ok'; msg.textContent='已保存并重启服务';
+    document.getElementById('token').value=''; document.getElementById('pass').value='';
+    setTimeout(refresh, 1500);
+  } catch(e){ msg.className='msg err'; msg.textContent=e.message; }
+}
+
+async function saveRemote(){
+  const enabled = document.getElementById('rm-enabled').checked;
+  const msg = document.getElementById('rm-msg');
+  // Enabling requires the E2E password to be set first (in natfrp's Web UI,
+  // because natfrp derives its key internally). Prompt + jump there.
+  if (enabled && !ST.remote_key_set) {
+    document.getElementById('rm-enabled').checked = false; // revert
+    msg.className='msg err';
+    msg.textContent='还没设置远程管理密码，正在打开樱花 Web UI，请在其中「设置密码」后再回来启用。';
+    openWebUI();
+    return;
+  }
+  const body = {
+    enabled: enabled,
+    allow_config: document.getElementById('rm-config').checked,
+    allow_update: document.getElementById('rm-update').checked,
+  };
+  msg.className='msg'; msg.textContent='保存中，正在重启服务…';
+  try {
+    const r = await api('/api/remote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||'保存失败');
+    msg.className='msg ok'; msg.textContent='已保存并重启服务';
+    setTimeout(refresh, 1500);
+  } catch(e){ msg.className='msg err'; msg.textContent=e.message; }
+}
+
+function copyAccess(btn){
+  const code = btn.parentElement.querySelector('code');
+  const t = code ? code.textContent : '';
+  const done = ()=>{ btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done)); }
+  else fallbackCopy(t, done);
+}
+function fallbackCopy(t, done){
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+refresh();
+setInterval(refresh, 12000);
+</script>
+</body>
+</html>
