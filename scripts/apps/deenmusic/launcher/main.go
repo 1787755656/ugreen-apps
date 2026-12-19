@@ -11,7 +11,7 @@ package main
 //
 // 请求路径（inner 模型）：
 //
-//	浏览器 ──> UGOS 网关 ──/api/*──> Flask(:25400, 仅 127.0.0.1)
+//	浏览器 ──> UGOS 网关 ──/api/*──> Flask(:29717, 仅 127.0.0.1)
 //	               └──其余路径──> 网关自己 serve 的 www/（只有一个跳转页）
 
 import (
@@ -26,7 +26,7 @@ import (
 var version = "dev"
 
 func main() {
-	port := flag.Int("port", 25400, "Flask 监听端口，必须和 project.yaml 的 port 一致")
+	port := flag.Int("port", 29717, "Flask 监听端口，必须和 project.yaml 的 port 一致")
 	flag.Parse()
 
 	// 日志直接打 stdout —— 平台 append 到

@@ -4,7 +4,7 @@
 # 用法：build.sh <版本号> <架构>    # 架构：arm64 / amd64
 #
 # 这个应用的包 = 上游 Python 源码（Flask）+ 自带的 CPython 运行时
-#              + 自己写的 Go 管理壳 + 三个平台 API 服务
+#              + 自己写的 Go 管理壳 + 三个平台 API 服务 + Apple Music(AMDL)
 #              + 一个只负责"挂到 /api 前缀"的入口层（overlay/ugos_main.py）
 # 除了那个入口层，【上游代码一行都没改】。
 #
@@ -84,7 +84,7 @@ PY_SHA256_amd64="39dfd79560d9b0c22ce7d16bccc171ed93537331a8c26a8aebe960301621b65
 # 有对应架构 manylinux wheel，跨架构 pip --platform 装得下来）。
 PY_REQ=(
   "Flask==3.1.3"
-  "Flask-SQLAlchemy==3.1.1"
+  # 0.11.0 起数据库访问改为标准库 sqlite3，上游已移除 Flask-SQLAlchemy。
   "APScheduler==3.11.3"
   "requests==2.34.2"
   "mutagen==1.48.1"
@@ -104,6 +104,14 @@ KUGOU_REPO="https://github.com/MakcRe/KuGouMusicApi.git"
 KUGOU_TAG="v1.5.1"
 QQ_REPO="https://github.com/chongya369/QQMusicApi.git"
 QQ_TAG="v0.7.2-dev.2"
+
+# Apple Music 的 AMDL 独立进程（0.11.0 新增）。上游只内置 amd64，且未公开
+# 所用二进制的精确构建来源；这里两个架构统一使用官方 v2.5.4-rc.4 CLI 包
+# （上游内嵌版本串为 v2.5.4，OpenAPI 契约 2.3.0），校验和固定，避免 arm64
+# 升级后出现“界面有 Apple、服务必然起不来”的半残状态。
+AMDL_VER="2.5.4-rc.4"
+AMDL_SHA256_arm64="3abf2f9e5feed44c164402efb313b9831c8e882120f23de87cf9e39319a73bfd"
+AMDL_SHA256_amd64="470e6f63aa9486ebacd7e92be4b8aa485ba83b280050216ea576a46702d6f274"
 
 # arm64 自带的 Node 运行时（跑网易云/酷狗两个 Node 版 API 服务）。
 # 版本与上游 pkg 构建用的基线一致（上游内置二进制就是 node18 打出来的）。
@@ -324,6 +332,24 @@ build_qq_python() {
     $(platforms "$ARCH") "${QQ_REQ[@]}"
 }
 
+build_amdl() {
+  echo "==> [$ARCH] 装配 Apple Music AMDL ${AMDL_VER}"
+  local tarball="amdl_v${AMDL_VER}_linux_${ARCH}.tar.gz"
+  local url="https://github.com/AMDL-Web/apple-music-downloader/releases/download/v${AMDL_VER}/${tarball}"
+  eval "amdl_sha=\$AMDL_SHA256_$ARCH"
+  fetch "$url" "$CACHE/$tarball" "$amdl_sha"
+
+  local unpack="$CACHE/amdl-$ARCH"
+  rm -rf "$unpack"
+  mkdir -p "$unpack"
+  tar -xzf "$CACHE/$tarball" -C "$unpack"
+  local src="$unpack/amdl_v${AMDL_VER}_linux_${ARCH}"
+  [ -x "$src/amdl" ] || { echo "!! AMDL 包缺少可执行文件：$src/amdl" >&2; exit 1; }
+  cp "$src/amdl" "$dir/service/api/amdl"
+  chmod 0755 "$dir/service/api/amdl"
+  cp "$src/LICENSE" "$dir/service/api/AMDL-LICENSE"
+}
+
 # 编译 api-shim 并按给定文件名各放一份（一次编译，运行时按 argv[0] 分发）。
 #
 # 上游 bridge 只会 exec 三个写死的文件名，所以名字必须一模一样；但两个架构
@@ -359,12 +385,14 @@ if [ "$ARCH" = "amd64" ]; then
   # 本来就有（Flask 那层一直用它），所以这里只多装一份 apiqq 源码与 wheel。
   build_qq_python
   build_api_shim qqmusic-api-linux-x64
+  build_amdl
 else
   install_node_runtime
   build_node_api "ncm"   "$NCM_REPO"   "$NCM_TAG"
   build_node_api "kugou" "$KUGOU_REPO" "$KUGOU_TAG"
   build_qq_python
   build_api_shim ncm-api-linux-x64 kugou_api_linux qqmusic-api-linux-x64
+  build_amdl
 fi
 cp "$UP/api/config.toml" "$dir/service/api/config.toml"
 
@@ -432,6 +460,15 @@ then :; else
 fi
 
 echo "==> [$ARCH] 校验 ELF 架构（应为 ${elf}）"
+# 打包机临时 chmod 0644 会顺手抹掉执行位，UPK 写的是宿主权限；
+# 缺执行位时 launcher 只会报 fork/exec ... permission denied（真机 0.11.0 踩过）。
+for x in "$dir/bin/deenmusic" "$dir/runtime/python/bin/python3.11" \
+         "$dir/service/api/ncm-api-linux-x64" "$dir/service/api/kugou_api_linux" \
+         "$dir/service/api/qqmusic-api-linux-x64" "$dir/service/api/amdl"; do
+  [ -x "$x" ] || { echo "!! 可执行文件缺少执行位：$x" >&2; exit 1; }
+done
+[ ! -f "$dir/runtime/node/bin/node" ] || [ -x "$dir/runtime/node/bin/node" ] || {
+  echo "!! Node 运行时缺少执行位：$dir/runtime/node/bin/node" >&2; exit 1; }
 assert_elf() {
   file "$1" | grep -qi 'ELF 64-bit' || { echo "!! $1 不是 ELF：$(file -b "$1")" >&2; exit 1; }
   file "$1" | grep -qi "$elf"       || { echo "!! $1 架构不对：$(file -b "$1")" >&2; exit 1; }
@@ -440,7 +477,7 @@ assert_elf "$dir/bin/deenmusic"
 assert_elf "$dir/runtime/python/bin/python3.11"
 # Node 运行时只有 arm64 那份才有
 if [ -x "$dir/runtime/node/bin/node" ]; then assert_elf "$dir/runtime/node/bin/node"; fi
-for f in ncm-api-linux-x64 kugou_api_linux qqmusic-api-linux-x64; do
+for f in ncm-api-linux-x64 kugou_api_linux qqmusic-api-linux-x64 amdl; do
   assert_elf "$dir/service/api/$f"
 done
 # 运行时与依赖里【所有】.so 都过一遍，防止 tarball 或 wheel 混了别的架构进来
@@ -462,6 +499,8 @@ for f in "$dir/service/webapp/ugos_main.py" \
          "$dir/service/webapp/static/deen-token.html" \
          "$dir/service/core" \
          "$dir/service/api/config.toml" \
+         "$dir/service/api/amdl" \
+         "$dir/service/api/AMDL-LICENSE" \
          "$dir/service/version.txt"; do
   [ -e "$f" ] || { echo "!! 缺少 $f" >&2; exit 1; }
 done

@@ -4,23 +4,24 @@
 url_for / window.APP_BASE 这套"网关前缀"机制。
 
 本应用用绿联的 **tab** 模型（project.yaml: open_type: tab）：桌面点开后在浏览器
-【新标签页】里直连本应用自己的端口（http://<NAS>:25400/），整站由 Flask 自己
+【新标签页】里直连本应用自己的端口（http://<NAS>:29717/），整站由 Flask 自己
 在根路径提供（/、/static、/api/...），不再经过网关的 /api 反代，也没有 www
 静态直出：
 
-    浏览器 ──直连 25400──> 本进程（Flask 根路径）
+    浏览器 ──直连 29717──> 本进程（Flask 根路径）
 
 所以这里把网关前缀设成空（GATEWAY_PREFIX=""）：不启用前缀中间件，Flask 回到
 根路径，url_for / 静态资源 / 前端 APP_BASE 都是空前缀。rootfs_common/www 只剩
 一个"有人从网关地址打开时"的兜底跳转页。
 
 启动参数（由 Go 管理壳 launcher 注入，也能手工带上）：
-    --port <端口>       监听端口，缺省取 UGOS_APP_PORT，再缺省 25400
+    --port <端口>       监听端口，缺省取 UGOS_APP_PORT，再缺省 29717
     --data-dir <目录>   数据目录（等价于上游的 APP_DATA_DIR）
 """
 
 import argparse
 import errno
+import json
 import logging
 import os
 import sys
@@ -79,7 +80,7 @@ GATEWAY_PREFIX = (os.environ.get("FNNAS_GATEWAY_PREFIX") or "").strip().rstrip("
 # 参数也必须在 import app 之前解析：上游是在模块级就把数据目录（数据库、
 # session 密钥、日志）定下来的，晚一步设 APP_DATA_DIR 就完全不起作用。
 _parser = argparse.ArgumentParser(add_help=True)
-_parser.add_argument("--port", type=int, default=int(os.environ.get("UGOS_APP_PORT") or 25400))
+_parser.add_argument("--port", type=int, default=int(os.environ.get("UGOS_APP_PORT") or 29717))
 _parser.add_argument("--data-dir", default=None)
 _ARGS, _UNKNOWN = _parser.parse_known_args()
 if _ARGS.data_dir:
@@ -91,7 +92,7 @@ from flask.sessions import SecureCookieSessionInterface  # noqa: E402
 from werkzeug.serving import make_server  # noqa: E402
 
 # 会话 Cookie 策略（tab 模式）：
-# tab 下应用在浏览器【新标签页】里以"顶层同站"身份打开（http://<NAS>:25400/），
+# tab 下应用在浏览器【新标签页】里以"顶层同站"身份打开（http://<NAS>:29717/），
 # 不再是跨站 iframe，所以 SameSite 用 Lax 就够（顶层导航会带上）。
 # ⚠ 不能用 Secure：直连的是明文 HTTP 端口，带 Secure 的 Cookie 浏览器会拒绝
 #   保存/回传，登录会立刻坏掉（这一点和 inner 模式正好相反）。
@@ -107,15 +108,13 @@ upstream.app.config["SESSION_COOKIE_SECURE"] = False
 # （2026-10-19 真机 0002 实测；curl 同域测是通的，所以只在真实浏览器里复现）。
 #
 # 这里补一条与 cookie 无关的通道：
-#   · 登录/改密成功后，把签名过的会话值放进 302 的 **URL fragment**
-#     （fragment 不会发给服务端、也不进 nginx access log），
-#     跳到一个静态接收页把它写进 localStorage；
+#   · 登录/改密成功后，原地返回 200 引导页，把签名过的会话值嵌进页面脚本
+#     写进 localStorage（不进 URL / 日志），再 location.replace 到上游原目标；
 #   · 之后每个页面都注入一段"给 fetch 补 X-Deen-Token 头"的脚本；
 #   · 服务端在 session 为空时用这个头恢复会话。
-# cookie 正常的环境里这条链只是多一跳，没有任何副作用。
+# cookie 正常的环境里这条链只是多一次页面跳转，没有任何副作用。
 _TOKEN_HEADER = "X-Deen-Token"
 _TOKEN_MAX_AGE = 30 * 24 * 3600          # 30 天
-_TOKEN_RECEIVER = f"{GATEWAY_PREFIX}/static/deen-token.html"
 
 _TOKEN_SNIPPET = """<script id="deen-token-bridge">
 (function(){
@@ -172,11 +171,32 @@ def _install_token_bridge() -> None:
         if not session.get("uid"):
             return resp
         token = serializer.dumps(dict(session))
-        # 登录/改密成功的表单提交：把 token 交给静态接收页（fragment 不进日志）
+        # 登录/改密成功的表单提交：不能把 token 放在 Location 的 fragment 里。
+        # 真机 0.11.0 实测 WSGI 会把 `#` 转义成 `%23`：浏览器请求
+        # /static/deen-token.html%23t=... → 404。这里原地返回一个内联引导页，
+        # 保留原响应已写好的 Set-Cookie，再写入 localStorage 并跳到上游原目标；
+        # token 不进 URL / 访问日志，也不会被 Location 编码破坏。
         if (resp.status_code in (301, 302, 303)
                 and request.method == "POST"
                 and request.path in ("/login", "/change_password")):
-            resp.headers["Location"] = f"{_TOKEN_RECEIVER}#t={token}"
+            target = resp.headers.get("Location") or "/"
+            tok_js = json.dumps(token).replace("<", "\\u003c")
+            target_js = json.dumps(target).replace("<", "\\u003c")
+            html = (
+                '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<meta name="referrer" content="no-referrer">'
+                '<title>正在进入 Deen 音乐下载器…</title></head><body>'
+                '<p>正在进入…</p><script>(function(){'
+                f'try{{localStorage.setItem("deen_token",{tok_js});}}catch(e){{}}'
+                f'location.replace({target_js});'
+                '})();</script></body></html>'
+            )
+            resp.status_code = 200
+            resp.headers.pop("Location", None)
+            resp.headers["Content-Type"] = "text/html; charset=utf-8"
+            resp.headers["Cache-Control"] = "no-store"
+            resp.set_data(html)
             return resp
         # 静态文件（send_file）的响应是 direct_passthrough 流，对它调用 get_data()
         # 会抛 RuntimeError("direct passthrough mode") → 500（真机 0008：登录后

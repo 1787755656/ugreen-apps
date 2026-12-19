@@ -33,11 +33,11 @@
     <p>如果没有自动跳转，请点 <a id="go" href="#">这里</a>。</p>
   </div>
 <script>
-  // open_type: tab —— 应用由自身端口 25400 提供完整 Web 服务，桌面正常情况下
+  // open_type: tab —— 应用由自身端口 29717 提供完整 Web 服务，桌面正常情况下
   // 会直接在新标签页打开那个端口，本页用不到。仅当有人从「网关地址」打开这个
   // 入口时才兜底跳到应用自己的端口（与 liteclass 等 tab 应用一致的做法）。
   (function () {
-    var url = "http://" + location.hostname + ":25400/";
+    var url = "http://" + location.hostname + ":29717/";
     var go = document.getElementById("go");
     if (go) { go.href = url; }
     location.replace(url);
