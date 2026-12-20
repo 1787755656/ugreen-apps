@@ -4,10 +4,12 @@
 # 用法：build.sh <版本号> <架构>    # 架构：arm64 / amd64
 #
 # 上游 NikoYomi/mook（Go 后端 + React/Vite 前端，MIT）。
-# v0.4.6 起上游原生支持「直连端口 / 飞牛网关」两种形态，【不需要】 v0.2.8 时代的
-# 3 处本地补丁（router 双路径 / TerminalTab / HashRouter）：
-#   - 前端经后端注入的 <base href> 推导访问前缀，WebSocket 走 /ws/terminal（与后端
-#     唯一注册的 WS 路由一致），BrowserRouter + SPA 回退在直连端口下正常工作。
+# 上游目录布局在 v0.5.x 变过，本脚本自动探测两种布局：
+#   - 旧布局（<= v0.4.6）：Go 主包在 backend/（自带 go.mod），前端 dist 在 frontend/dist；
+#   - 新布局（>= v0.5.0）：go.mod 在仓库根，Go 主包在 cmd/mook，前端 vite outDir=../web/dist，
+#     web/embed.go 用 go:embed 把 dist 内嵌进单二进制。
+# 从 v0.4.6 起上游原生支持「直连端口 / 飞牛网关」两种形态，【不需要】 v0.2.8 时代的
+# 3 处本地补丁（router 双路径 / TerminalTab / HashRouter）。
 #
 # UGOS 沙箱适配（仍必须）：
 #   - overlay/ugos_linux.go：嵌入 time/tzdata（沙箱无 /usr/share/zoneinfo）
@@ -86,26 +88,48 @@ cd "$SRC"
 BUILD_VER=$(git describe --tags 2>/dev/null || echo "$UPSTREAM_TAG")
 echo "==> upstream source at ${BUILD_VER} (want ${UPSTREAM_TAG})"
 
+# ---- 布局探测：v0.5.x 起 go.mod 挪到仓库根、主包在 cmd/mook、前端 dist 在 web/dist ----
+if [ -f "$SRC/cmd/mook/main.go" ] && [ -f "$SRC/go.mod" ]; then
+  GO_BUILD_DIR="$SRC"
+  GO_BUILD_PKG="./cmd/mook"
+  GO_MAIN_DIR="$SRC/cmd/mook"
+  FRONTEND_DIST="$SRC/web/dist"
+  LAYOUT="v0.5+ (cmd/mook + web/dist)"
+elif [ -d "$SRC/backend" ]; then
+  GO_BUILD_DIR="$SRC/backend"
+  GO_BUILD_PKG="."
+  GO_MAIN_DIR="$SRC/backend"
+  FRONTEND_DIST="$SRC/frontend/dist"
+  LAYOUT="legacy (backend + frontend/dist)"
+else
+  echo "!! 无法识别上游布局：既无 cmd/mook/main.go+go.mod，也无 backend/" >&2
+  exit 1
+fi
+echo "==> layout: ${LAYOUT}"
+
 # ---- 前端（架构无关，构建一次落到 rootfs_common/app/dist）----
 if [ ! -f "$COMMON/app/dist/index.html" ]; then
   echo "==> Building frontend (npm ci + vite build)"
   ( cd "$SRC/frontend" && npm ci && npm run build )
-  [ -f "$SRC/frontend/dist/index.html" ] || { echo "!! frontend dist 缺失" >&2; exit 1; }
+  [ -f "$FRONTEND_DIST/index.html" ] || { echo "!! frontend dist 缺失：$FRONTEND_DIST/index.html" >&2; exit 1; }
   rm -rf "$COMMON/app/dist"
   mkdir -p "$COMMON/app/dist"
-  cp -a "$SRC/frontend/dist/." "$COMMON/app/dist/"
+  cp -a "$FRONTEND_DIST/." "$COMMON/app/dist/"
   echo "    dist -> $COMMON/app/dist ($(du -sh "$COMMON/app/dist" | cut -f1))"
 else
   echo "==> frontend dist 已存在，跳过前端构建"
 fi
 
 # ---- 后端 Go（交叉编译到目标架构；叠加 tzdata overlay）----
-echo "==> Building backend (linux/${ARCH})"
-cd "$SRC/backend"
-cp "$SCRIPT_DIR/overlay/ugos_linux.go" ./ugos_linux.go
-CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" \
-  go build -trimpath -ldflags="-s -w" -o "$CACHE/mook-$ARCH" .
-rm -f ./ugos_linux.go
+echo "==> Building backend (linux/${ARCH}) — ${LAYOUT}"
+# overlay 是 package main，必须放进主包目录（v0.5+ 是 cmd/mook，legacy 是 backend/）
+cp "$SCRIPT_DIR/overlay/ugos_linux.go" "$GO_MAIN_DIR/ugos_linux.go"
+(
+  cd "$GO_BUILD_DIR"
+  CGO_ENABLED=0 GOOS=linux GOARCH="$ARCH" \
+    go build -trimpath -ldflags="-s -w" -o "$CACHE/mook-$ARCH" "$GO_BUILD_PKG"
+)
+rm -f "$GO_MAIN_DIR/ugos_linux.go"
 
 # ---- 组装 rootfs_<arch> ----
 rm -rf "$ROOTFS"
