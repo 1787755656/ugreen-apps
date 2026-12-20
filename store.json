@@ -104,13 +104,13 @@
       "display_name": "ass (ANI-RSS)",
       "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
       "homepage_url": "https://github.com/wushuo894/ani-rss",
-      "updated_at": "2026-12-19",
-      "version": "4.0.8",
-      "upk_version": "4.0.8.0035",
-      "release_tag": "ani-rss/v4.0.8",
+      "updated_at": "2026-12-20",
+      "version": "4.1.0",
+      "upk_version": "4.1.0.0036",
+      "release_tag": "ani-rss/v4.1.0",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk"
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
@@ -133,18 +133,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
-          "file_name": "amd64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
-          "size": 101852465,
-          "sha256": "4ca5751f4355ad6bc70518a0c9de73b1df969cc18648c7d442a6848c4797b443"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
+          "file_name": "amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
+          "size": 101836531,
+          "sha256": "53213ee6c70dbf873db6c3cc70a6fce3134e97ebff4740de03abd1815fed3aca"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.0.8/arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
-          "file_name": "arm64_nasync_com.wushuo.anirss_4.0.8.0035.upk",
-          "size": 100195611,
-          "sha256": "8ed48c3fa178ebb33711ee56afd8820ec7254331ceddd62c5d11094dfaaa8d39"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
+          "file_name": "arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
+          "size": 100179153,
+          "sha256": "a7f80919e6f756f5133d294501e260dc2c8bdf4339f727d7ac9f275af453037d"
         }
       ]
     },
@@ -826,7 +826,7 @@
       },
       "service_port": 28300,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/lunatv/com.personal.lunatv/rootfs_common/icon.png",
-      "download_count": 84,
+      "download_count": 88,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -1038,16 +1038,16 @@
       "description": "自托管服务器运维工作台：浏览器里的 Web SSH 终端（xterm.js，多标签并行会话、 断线自动重连）、服务器实时监控（延迟/CPU/内存/硬盘）、SFTP 文件管理 （浏览/上传/下载/重命名），以及对接 OpenAI 兼容接口的 AI 辅助。\n数据（服务器凭据、AI 设置、常用命令）以 SQLite 存在 NAS 本地， 支持一键备份还原。首次使用：打开应用按引导设置管理员密码即可。",
       "homepage_url": "https://github.com/NikoYomi/mook",
       "updated_at": "2026-12-20",
-      "version": "0.5.6",
-      "upk_version": "0.5.6.0006",
-      "release_tag": "mook/v0.5.6",
+      "version": "0.6.1",
+      "upk_version": "0.6.1.0007",
+      "release_tag": "mook/v0.6.1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.5.6/amd64_nasync_com.personal.mook_0.5.6.0006.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.5.6/arm64_nasync_com.personal.mook_0.5.6.0006.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.6.1/amd64_nasync_com.personal.mook_0.6.1.0007.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.6.1/arm64_nasync_com.personal.mook_0.6.1.0007.upk"
       },
       "service_port": 5866,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/mook/com.personal.mook/rootfs_common/icon.png",
-      "download_count": 44,
+      "download_count": 53,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -1060,18 +1060,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.5.6/amd64_nasync_com.personal.mook_0.5.6.0006.upk",
-          "file_name": "amd64_nasync_com.personal.mook_0.5.6.0006.upk",
-          "size": 7322986,
-          "sha256": "c23262a8564b1aa3b5db03b7455b5078a623f83fb62d098694e20f396b5d4f01"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.6.1/amd64_nasync_com.personal.mook_0.6.1.0007.upk",
+          "file_name": "amd64_nasync_com.personal.mook_0.6.1.0007.upk",
+          "size": 5258537,
+          "sha256": "a28f4bf54d75fe35568f0b92148d23d65bd36b2c965c99b69e90a09e03fcddf6"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.5.6/arm64_nasync_com.personal.mook_0.5.6.0006.upk",
-          "file_name": "arm64_nasync_com.personal.mook_0.5.6.0006.upk",
-          "size": 6428827,
-          "sha256": "ad843cbfec75fde9269ee64797b4d9193500251db87cc3e8dc63f24f2a396668"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mook/v0.6.1/arm64_nasync_com.personal.mook_0.6.1.0007.upk",
+          "file_name": "arm64_nasync_com.personal.mook_0.6.1.0007.upk",
+          "size": 4651861,
+          "sha256": "27ce9fc697559139ab49f9652302a8a7ab6a2ce72f289c908174636568353363"
         }
       ]
     },
@@ -2427,7 +2427,7 @@
       },
       "service_port": 29717,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/deenmusic-icon.png",
-      "download_count": 121,
+      "download_count": 126,
       "app_type": "native",
       "category": "download",
       "platforms": [
@@ -2576,7 +2576,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 30,
+      "download_count": 31,
       "app_type": "native",
       "category": "system",
       "platforms": [
