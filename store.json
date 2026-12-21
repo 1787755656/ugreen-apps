@@ -55,13 +55,13 @@
       "display_name": "AdGuard Home",
       "description": "AdGuard Home —— 全网络广告与跟踪器拦截 DNS 服务器，无需在每台设备上 安装客户端即可保护家中所有设备。Docker 版开箱即用：DNS 使用标准 53 端口，管理界面固定 3080。首次启动已自动完成初始化——默认管理员账号 admin，默认密码 AdGuard@2026，登录后请立即在设置中修改密码；已预置 国内友好上游（223.5.5.5 / 119.29.29.29）。完成后把路由器或设备的 DNS 指向 NAS 的 IP 即可全局生效。可选「数据目录」参数持久化配置与 查询日志，卸载不丢。镜像基于官方 adguard/adguardhome（含默认配置 播种，已有配置不会被覆盖）。应用内自升级已禁用，升级走应用中心。",
       "homepage_url": "https://github.com/AdguardTeam/AdGuardHome",
-      "updated_at": "2026-12-08",
-      "version": "1.0.2",
-      "upk_version": "1.0.2.0005",
-      "release_tag": "adguardhome-docker/v1.0.2",
+      "updated_at": "2026-12-21",
+      "version": "1.0.3",
+      "upk_version": "1.0.3.0006",
+      "release_tag": "adguardhome-docker/v1.0.3",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.2/amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.2/arm64_nasync_com.docker.adguardhome_1.0.2.0005.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk"
       },
       "service_port": 3080,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/adguardhome-docker/com.docker.adguardhome/rootfs_common/icon.png",
@@ -84,18 +84,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.2/amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk",
-          "file_name": "amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk",
-          "size": 16746236,
-          "sha256": "1204cd8d3e95decdd54dcaac11a37db784c67b2cb9825b945a589652722ca45e"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
+          "file_name": "amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
+          "size": 16783904,
+          "sha256": "918982ee8539a651eb45ed565dd4af6363702dc7a048f2ddadff3101d80c6006"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.2/arm64_nasync_com.docker.adguardhome_1.0.2.0005.upk",
-          "file_name": "arm64_nasync_com.docker.adguardhome_1.0.2.0005.upk",
-          "size": 15983111,
-          "sha256": "7caee4aa7b7e727e23eb40319b45f1c7714bd1069d5d966c294d7f2d8abb9440"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
+          "file_name": "arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
+          "size": 16014940,
+          "sha256": "802263a536ac40b37642e9eb3c706743ecb098616d873ad1741b56adf815ec61"
         }
       ]
     },
@@ -104,17 +104,17 @@
       "display_name": "ass (ANI-RSS)",
       "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
       "homepage_url": "https://github.com/wushuo894/ani-rss",
-      "updated_at": "2026-12-20",
-      "version": "4.1.0",
-      "upk_version": "4.1.0.0036",
-      "release_tag": "ani-rss/v4.1.0",
+      "updated_at": "2026-12-21",
+      "version": "4.1.1",
+      "upk_version": "4.1.1.0037",
+      "release_tag": "ani-rss/v4.1.1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.1/amd64_nasync_com.wushuo.anirss_4.1.1.0037.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.1/arm64_nasync_com.wushuo.anirss_4.1.1.0037.upk"
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
-      "download_count": 64,
+      "download_count": 69,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
@@ -133,18 +133,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
-          "file_name": "amd64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
-          "size": 101836531,
-          "sha256": "53213ee6c70dbf873db6c3cc70a6fce3134e97ebff4740de03abd1815fed3aca"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.1/amd64_nasync_com.wushuo.anirss_4.1.1.0037.upk",
+          "file_name": "amd64_nasync_com.wushuo.anirss_4.1.1.0037.upk",
+          "size": 101836680,
+          "sha256": "c77d7f10ae3731eaa21d3e852ee8299d13ec95463a2a2f50f65899f82c43463e"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.0/arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
-          "file_name": "arm64_nasync_com.wushuo.anirss_4.1.0.0036.upk",
-          "size": 100179153,
-          "sha256": "a7f80919e6f756f5133d294501e260dc2c8bdf4339f727d7ac9f275af453037d"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.1/arm64_nasync_com.wushuo.anirss_4.1.1.0037.upk",
+          "file_name": "arm64_nasync_com.wushuo.anirss_4.1.1.0037.upk",
+          "size": 100179286,
+          "sha256": "23ad9f8fc6667236b28d94c55de62c2aa876cbf2f73766f81eb04dc00ce219c4"
         }
       ]
     },
@@ -163,7 +163,7 @@
       },
       "service_port": 25191,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/cadviewerinner-icon.png",
-      "download_count": 12,
+      "download_count": 13,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -826,7 +826,7 @@
       },
       "service_port": 28300,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/lunatv/com.personal.lunatv/rootfs_common/icon.png",
-      "download_count": 88,
+      "download_count": 92,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -1047,7 +1047,7 @@
       },
       "service_port": 5866,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/mook/com.personal.mook/rootfs_common/icon.png",
-      "download_count": 53,
+      "download_count": 60,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -1176,7 +1176,7 @@
       },
       "service_port": 24533,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/navidrome/com.personal.navidrome/rootfs_common/icon.png",
-      "download_count": 19,
+      "download_count": 21,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -1506,7 +1506,7 @@
       },
       "service_port": 25432,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/postgresql/com.personal.postgresql17/rootfs_common/icon.png",
-      "download_count": 15,
+      "download_count": 16,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -1790,13 +1790,13 @@
       "display_name": "Sub2API",
       "description": "AI 接口中转站（API Gateway）。把你的各大 LLM 服务商 key 统一管起来， 通过一个 OpenAI 兼容的地址对外提供接入，内置用量统计、配额限制、 多用户管理、WebAuthn 登录等。自带管理界面与账号体系。 需要本机已安装 PostgreSQL 15+ 与 Redis 7+。首次启动请在浏览器中完成初始化向导。",
       "homepage_url": "https://github.com/Wei-Shaw/sub2api",
-      "updated_at": "2026-12-17",
-      "version": "0.2.30",
-      "upk_version": "0.2.30.0026",
-      "release_tag": "sub2api/v0.2.30",
+      "updated_at": "2026-12-21",
+      "version": "0.2.31",
+      "upk_version": "0.2.31.0027",
+      "release_tag": "sub2api/v0.2.31",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.30/amd64_nasync_com.personal.sub2api_0.2.30.0026.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.30/arm64_nasync_com.personal.sub2api_0.2.30.0026.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.31/amd64_nasync_com.personal.sub2api_0.2.31.0027.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.31/arm64_nasync_com.personal.sub2api_0.2.31.0027.upk"
       },
       "service_port": 25435,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/sub2api/com.personal.sub2api/rootfs_common/icon.png",
@@ -1819,18 +1819,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.30/amd64_nasync_com.personal.sub2api_0.2.30.0026.upk",
-          "file_name": "amd64_nasync_com.personal.sub2api_0.2.30.0026.upk",
-          "size": 35367337,
-          "sha256": "34ebb953aae1d79fec0f544b622f1411dfb185dc217a1f27eb456cf09c6c9ec7"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.31/amd64_nasync_com.personal.sub2api_0.2.31.0027.upk",
+          "file_name": "amd64_nasync_com.personal.sub2api_0.2.31.0027.upk",
+          "size": 35721437,
+          "sha256": "01b321fd13e3d2b22099dcd733694e7eff101495b8eae187367cd613457e4b5e"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.30/arm64_nasync_com.personal.sub2api_0.2.30.0026.upk",
-          "file_name": "arm64_nasync_com.personal.sub2api_0.2.30.0026.upk",
-          "size": 30167493,
-          "sha256": "f93818652ddb5a7999b7c1fac6c2aac3689f12d7d5ce7fe90c99879401cc4ca2"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sub2api/v0.2.31/arm64_nasync_com.personal.sub2api_0.2.31.0027.upk",
+          "file_name": "arm64_nasync_com.personal.sub2api_0.2.31.0027.upk",
+          "size": 30476222,
+          "sha256": "0425929da0b51d1e3cc3e50954103b2ad0646026e235632f73a97783a3d07d38"
         }
       ]
     },
@@ -1892,7 +1892,7 @@
       },
       "service_port": 28750,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ugtheme/com.personal.ugtheme/rootfs_common/icon.png",
-      "download_count": 129,
+      "download_count": 130,
       "app_type": "docker",
       "category": "system",
       "build_source": "ci",
@@ -2196,7 +2196,7 @@
       },
       "service_port": 28900,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/nginx-icon.png",
-      "download_count": 25,
+      "download_count": 26,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2289,7 +2289,7 @@
       },
       "service_port": 28618,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/frpnet-icon.png",
-      "download_count": 15,
+      "download_count": 19,
       "app_type": "native",
       "category": "game",
       "platforms": [
@@ -2403,7 +2403,7 @@
       },
       "service_port": 28914,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugnasclubmobile-icon.png",
-      "download_count": 59,
+      "download_count": 60,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2427,7 +2427,7 @@
       },
       "service_port": 29717,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/deenmusic-icon.png",
-      "download_count": 126,
+      "download_count": 141,
       "app_type": "native",
       "category": "download",
       "platforms": [
@@ -2489,7 +2489,7 @@
       },
       "service_port": 28471,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/workbuddy-icon.png",
-      "download_count": 157,
+      "download_count": 158,
       "app_type": "native",
       "category": "ai",
       "platforms": [
@@ -2576,7 +2576,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 31,
+      "download_count": 32,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2600,7 +2600,7 @@
       },
       "service_port": 21320,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugosinstaller-icon.png",
-      "download_count": 18,
+      "download_count": 20,
       "app_type": "native",
       "category": "system",
       "platforms": [
