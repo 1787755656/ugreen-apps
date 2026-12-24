@@ -31,7 +31,9 @@ deb_url() {
 
 deb_exists() {
   local url="$1"
-  [ "$(curl -fsI -o /dev/null -w '%{http_code}' --max-time 30 "$url" 2>/dev/null || true)" = "200" ]
+  # archive.mariadb.org 现在把请求 302 重定向到 hasky.mariadb.org（CDN），
+  # HEAD 必须带 -L 跟随，否则拿到 302 会误判为"deb 不存在"。
+  [ "$(curl -fsIL -o /dev/null -w '%{http_code}' --max-time 30 "$url" 2>/dev/null || true)" = "200" ]
 }
 
 validate_version() {

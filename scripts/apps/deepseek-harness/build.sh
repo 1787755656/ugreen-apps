@@ -39,8 +39,14 @@ APPDIR="$REPO_ROOT/$PROJECT_DIR"
 echo "==> Bundling image ${IMAGE_SRC} as ${IMAGE_DST} (both archs)"
 
 # Docker Hub 匿名拉取限流重试
+# 先 untag $IMAGE_SRC：在 Docker classic image store 下，若本地已存在同名 tag
+# 且远端 manifest list digest 未变，`docker pull --platform linux/arm64` 会直接
+# 报 "Image is up to date" 跳过拉取，于是第二次仍拿到前面 amd64 的镜像，
+# inspect 出来 Architecture=amd64，触发"期望 arm64 镜像"失败。
+# untag 只解绑标签，不会删除已 docker tag 成 $IMAGE_DST 或已 save 的镜像。
 pull_retry() {
   local platform="$1"
+  docker image rm "$IMAGE_SRC" >/dev/null 2>&1 || true
   for i in 1 2 3; do
     if docker pull --platform "linux/$platform" "$IMAGE_SRC"; then return 0; fi
     echo "pull linux/$platform attempt $i failed, retrying in 20s..." >&2

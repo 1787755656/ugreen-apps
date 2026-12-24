@@ -12,6 +12,12 @@ if [ -n "$INPUT_VERSION" ]; then
   VERSION="$INPUT_VERSION"
   UPSTREAM_TAG="v${VERSION}"
 else
+  # 上游源码仓库已下线并闭源；手动 workflow_dispatch 触发时也在这里明确拦下，
+  # 免得只看到一句含糊的 "curl: (22) 404"。
+  if ! curl -fsIL --max-time 20 -o /dev/null "https://github.com/Alicace/100zip" 2>/dev/null; then
+    echo "::error::上游 Alicace/100zip 源码仓库已下线（转为闭源，现仅通过 Alicace/100zip-releases 发布 fnOS .fpk），无法再构建新版本；见 scripts/apps/100zip/meta.env" >&2
+    exit 1
+  fi
   CI_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../ci" && pwd)"
   TAG=$(bash "$CI_DIR/github-latest-release-tag.sh" "Alicace/100zip")
   VERSION=$(echo "$TAG" | sed 's/^v//')
