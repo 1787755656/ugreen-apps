@@ -26,7 +26,9 @@ case "$ARCH" in
   *) echo "Unsupported arch: $ARCH" >&2; exit 1 ;;
 esac
 
-IMAGE_SRC="smanx/deepseek-harness:devtools-min-${VERSION}"
+IMAGE_REPO="smanx/deepseek-harness"
+IMAGE_TAG="devtools-min-${VERSION}"
+IMAGE_SRC="${IMAGE_REPO}:${IMAGE_TAG}"
 IMAGE_DST="personal/deepseek-harness:${VERSION}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,29 +40,53 @@ APPDIR="$REPO_ROOT/$PROJECT_DIR"
 
 echo "==> Bundling image ${IMAGE_SRC} as ${IMAGE_DST} (both archs)"
 
-# Docker Hub 匿名拉取限流重试
-# 先 untag $IMAGE_SRC：在 Docker classic image store 下，若本地已存在同名 tag
-# 且远端 manifest list digest 未变，`docker pull --platform linux/arm64` 会直接
-# 报 "Image is up to date" 跳过拉取，于是第二次仍拿到前面 amd64 的镜像，
-# inspect 出来 Architecture=amd64，触发"期望 arm64 镜像"失败。
-# untag 只解绑标签，不会删除已 docker tag 成 $IMAGE_DST 或已 save 的镜像。
-pull_retry() {
-  local platform="$1"
-  docker image rm "$IMAGE_SRC" >/dev/null 2>&1 || true
+# 从 Docker Hub tags API 取指定架构的【平台 manifest digest】。
+# 为什么按 digest 拉而不是反复 docker pull --platform repo:tag：
+# Docker classic image store 下，多架构 tag 的两个架构共享同一个 manifest list
+# digest；先拉 amd64 再拉 arm64 时，即使 untag 源 tag，本地 amd64 镜像仍挂着
+# 相同 RepoDigest，docker pull 会把 tag 指回旧的 amd64 image ID（或报 up to date），
+# 于是 inspect 出来 Architecture=amd64，触发"期望 arm64 镜像"失败。
+# tags API 的 images[].digest 是每个架构单层的 OCI manifest digest，用
+# repo@digest 拉取两架构互不干扰，也不受同 tag 本地缓存影响。
+fetch_arch_digest() {
+  local platform="$1" json=""
   for i in 1 2 3; do
-    if docker pull --platform "linux/$platform" "$IMAGE_SRC"; then return 0; fi
+    if json=$(curl -fsS --max-time 30 \
+        "https://hub.docker.com/v2/repositories/${IMAGE_REPO}/tags/${IMAGE_TAG}"); then
+      break
+    fi
+    echo "Docker Hub tags API attempt $i failed, retrying..." >&2
+    sleep 5
+  done
+  local digest
+  digest=$(printf '%s' "$json" | jq -r --arg arch "$platform" \
+    '.images[]? | select(.os == "linux" and .architecture == $arch) | .digest' | head -1)
+  if [ -z "$digest" ] || [ "$digest" = "null" ]; then
+    echo "::error::Docker Hub 上 ${IMAGE_SRC} 找不到 linux/${platform} 平台镜像" >&2
+    exit 1
+  fi
+  printf '%s' "$digest"
+}
+
+# Docker Hub 匿名拉取限流重试
+pull_retry() {
+  local platform="$1" ref="$2"
+  for i in 1 2 3; do
+    if docker pull --platform "linux/$platform" "$ref"; then return 0; fi
     echo "pull linux/$platform attempt $i failed, retrying in 20s..." >&2
     sleep 20
   done
-  echo "::error::docker pull --platform linux/$platform ${IMAGE_SRC} failed after retries" >&2
+  echo "::error::docker pull --platform linux/$platform ${ref} failed after retries" >&2
   exit 1
 }
 
 mkdir -p "$APPDIR/rootfs_amd64/images" "$APPDIR/rootfs_arm64/images"
+AMD64_REF="${IMAGE_REPO}@$(fetch_arch_digest amd64)"
+ARM64_REF="${IMAGE_REPO}@$(fetch_arch_digest arm64)"
 
 # ---- amd64:runner 本机架构,可以跑起来做内容版本断言 ----
-pull_retry amd64
-docker tag "$IMAGE_SRC" "$IMAGE_DST"
+pull_retry amd64 "$AMD64_REF"
+docker tag "$AMD64_REF" "$IMAGE_DST"
 GOT=$(docker run --rm --entrypoint node "$IMAGE_DST" \
   -e "console.log(require('/usr/local/lib/node_modules/@deepseek-ai/dsh/package.json').version)" \
   2>/dev/null | tail -1)
@@ -73,8 +99,8 @@ echo "==> image content: DSH ${GOT}"
 docker save -o "$APPDIR/rootfs_amd64/images/deepseek-harness-${VERSION}-amd64.tar" "$IMAGE_DST"
 
 # ---- arm64:manifest 拉取不需要 qemu;不能跑,断言架构字段 ----
-pull_retry arm64
-docker tag "$IMAGE_SRC" "$IMAGE_DST"
+pull_retry arm64 "$ARM64_REF"
+docker tag "$ARM64_REF" "$IMAGE_DST"
 ARCH_FIELD=$(docker image inspect "$IMAGE_DST" --format '{{.Architecture}}')
 [ "$ARCH_FIELD" = "arm64" ] || {
   echo "::error::期望 arm64 镜像,实际 '${ARCH_FIELD}'" >&2

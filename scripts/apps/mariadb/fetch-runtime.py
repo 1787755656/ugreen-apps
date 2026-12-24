@@ -249,7 +249,13 @@ def extract_deb(deb_path, dest_dir):
     # tarfile 自动识别 xz/gz/bz2；未压缩的 .tar 也认
     with tarfile.open(fileobj=io.BytesIO(data)) as tf:
         # 保留符号链接原样解开；后面统一按 SONAME 落地，不依赖这些链接。
-        tf.extractall(dest_dir)
+        # Python 3.12+ 的 tarfile.extractall 默认 filter='data'，会拒绝 glibc
+        # 里指向绝对路径的符号链接（如 ./lib64/ld-linux-x86-64.so.2 ->
+        # /lib64/ld-linux-x86-64.so.2），CI runner 升到 Python 3.14 后直接
+        # 抛 tarfile.AbsoluteLinkError。这里解的是官方签发的 deb，且只落到
+        # 隔离的 stage 目录，用 fully_trusted 保留 deb 原始链接语义。
+        extract_kwargs = {"filter": "fully_trusted"} if sys.version_info >= (3, 12) else {}
+        tf.extractall(dest_dir, **extract_kwargs)
 
 
 def fetch_mariadb(version, arch, cache, stage):
