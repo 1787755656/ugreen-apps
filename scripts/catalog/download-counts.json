@@ -1,7 +1,7 @@
 {
   "app.tiviate.xiqilive": {
     "assets": {
-      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 5,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 6,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 2,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk": 1,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk": 1,
@@ -219,9 +219,9 @@
   "com.personal.deepseekharness": {
     "assets": {
       "amd64_nasync_com.personal.deepseekharness_0.2.2.0006.upk": 39,
-      "amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 0,
+      "amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 1,
       "arm64_nasync_com.personal.deepseekharness_0.2.2.0006.upk": 21,
-      "arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 0
+      "arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 1
     },
     "baseline": 15
   },
@@ -288,7 +288,7 @@
   "com.personal.liteparser": {
     "assets": {
       "amd64_nasync_com.personal.liteparser_0.3.0.0010.upk": 50,
-      "arm64_nasync_com.personal.liteparser_0.3.0.0010.upk": 17
+      "arm64_nasync_com.personal.liteparser_0.3.0.0010.upk": 18
     },
     "baseline": 0
   },
@@ -582,12 +582,12 @@
   },
   "com.wushuo.anirss": {
     "assets": {
-      "amd64_nasync_com.wushuo.anirss_4.1.1.0037.upk": 1,
       "amd64_nasync_com.wushuo.anirss_4.1.2.0038.upk": 1,
-      "arm64_nasync_com.wushuo.anirss_4.1.1.0037.upk": 1,
-      "arm64_nasync_com.wushuo.anirss_4.1.2.0038.upk": 1
+      "amd64_nasync_com.wushuo.anirss_4.1.4.0039.upk": 0,
+      "arm64_nasync_com.wushuo.anirss_4.1.2.0038.upk": 1,
+      "arm64_nasync_com.wushuo.anirss_4.1.4.0039.upk": 0
     },
-    "baseline": 69
+    "baseline": 71
   },
   "com.xnkyn.p2peeproxy": {
     "assets": {
