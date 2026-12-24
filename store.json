@@ -350,13 +350,13 @@
       "display_name": "DeepSeek Harness",
       "description": "DeepSeek Harness（DSH）是 DeepSeek 官方的 AI agent 工作台：浏览器里 即可驱动智能体执行任务、管理插件与 MCP 工具。本应用内置 DSH 官方 npm 包与一层 Node 反向代理（镜像来自 smanx/deepseek-harness 的 devtools-min 变体）。\n反向代理解决的问题：DSH 官方出于安全只允许监听回环地址，代理将其 转发到局域网可达的端口（本应用为 23079），并自动注入局域网访问 必需的浏览器兼容补丁、转发实时通信的 WebSocket 通道——开箱即用， 打开即见 DSH 界面，首次使用按页面引导配置模型 API Key 即可。\n内置 pnpm 与 uv：dsh 插件市场（dsh plugin）和以 uvx/uv 方式启动的 MCP server 均可开箱即用。\n访问口令（安装时设置）：DSH 界面本身没有登录体系，打开页面需输入 安装时设置的 HTTP Basic 认证用户名与密码（HTTP 与 WebSocket 都要求 认证，浏览器会记住凭据）。智能体会在容器内执行命令、数据目录存有 API Key，请设置强口令，且不要将端口暴露到公网。\n数据默认存放在平台数据区（升级、卸载保留）；也可在「配置」中指定 自定义目录：之前手动 Docker 部署过 DSH 的可选旧数据目录沿用会话。 修改配置或安装后请在应用中心「停止 → 启动」一次。容器名 deepseek-harness：若之前手动跑过同名或同端口的容器，请先停止并 删除旧容器。",
       "homepage_url": "https://hub.docker.com/r/smanx/deepseek-harness",
-      "updated_at": "2026-11-05",
-      "version": "0.2.2",
-      "upk_version": "0.2.2.0006",
-      "release_tag": "deepseek-harness/v0.2.2-rc.1",
+      "updated_at": "2026-12-24",
+      "version": "0.3.0",
+      "upk_version": "0.3.0.0007",
+      "release_tag": "deepseek-harness/v0.3.0-rc.5",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.2.2-rc.1/amd64_nasync_com.personal.deepseekharness_0.2.2.0006.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.2.2-rc.1/arm64_nasync_com.personal.deepseekharness_0.2.2.0006.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.3.0-rc.5/amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.3.0-rc.5/arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk"
       },
       "service_port": 23079,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/deepseek-harness/com.personal.deepseekharness/rootfs_common/icon.png",
@@ -384,18 +384,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.2.2-rc.1/amd64_nasync_com.personal.deepseekharness_0.2.2.0006.upk",
-          "file_name": "amd64_nasync_com.personal.deepseekharness_0.2.2.0006.upk",
-          "size": 271588793,
-          "sha256": "8e3e52c4958c9b1008ce9af60a6e4ec7fde0bed397176ecd86f3e692b367f8ef"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.3.0-rc.5/amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk",
+          "file_name": "amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk",
+          "size": 425102881,
+          "sha256": "d0bd190649b96c69f5452d729316e40092662f916d2bdb7234b6d5c87d558d7a"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.2.2-rc.1/arm64_nasync_com.personal.deepseekharness_0.2.2.0006.upk",
-          "file_name": "arm64_nasync_com.personal.deepseekharness_0.2.2.0006.upk",
-          "size": 261606411,
-          "sha256": "558a6dc7974917c82e42e0c3002d6bae263bbff179655f600f1ff3618409f18a"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/deepseek-harness/v0.3.0-rc.5/arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk",
+          "file_name": "arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk",
+          "size": 419206140,
+          "sha256": "12a3cfddc6d8c221c1512d8ba0b73747bcda863b7ef0e4ff0bc2cc03a073003f"
         }
       ]
     },
@@ -724,17 +724,17 @@
       "display_name": "LitePan",
       "description": "网盘聚合挂载工具，把多个网盘账号统一到一个界面管理。支持跨盘秒传、 302 直链播放、WebDAV 共享，可生成 .strm 文件并自动刮削 nfo 与海报， 对接 Emby / Jellyfin 直连播放；另有 TMDB 目录整理、命名对齐、 缓存保持、离线下载与自动联动。默认管理员密码 admin，登录后请立即修改。 原生版不含 FUSE 本地挂载（沙箱无法访问 /dev/fuse），需要该功能请用 官方 Docker 部署。",
       "homepage_url": "https://www.litepan.top",
-      "updated_at": "2026-10-02",
-      "version": "0.5.7",
-      "upk_version": "0.5.7.0004",
-      "release_tag": "litepan/v0.5.7-Beta",
+      "updated_at": "2026-12-24",
+      "version": "1.0.0",
+      "upk_version": "1.0.0.0005",
+      "release_tag": "litepan/v1.0.0",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v0.5.7-Beta/amd64_nasync_com.ponphil.litepan_0.5.7.0004.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v0.5.7-Beta/arm64_nasync_com.ponphil.litepan_0.5.7.0004.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v1.0.0/amd64_nasync_com.ponphil.litepan_1.0.0.0005.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v1.0.0/arm64_nasync_com.ponphil.litepan_1.0.0.0005.upk"
       },
       "service_port": 25211,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/litepan/com.ponphil.litepan/rootfs_common/icon.png",
-      "download_count": 14,
+      "download_count": 16,
       "app_type": "native",
       "category": "content",
       "build_source": "ci",
@@ -753,18 +753,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v0.5.7-Beta/amd64_nasync_com.ponphil.litepan_0.5.7.0004.upk",
-          "file_name": "amd64_nasync_com.ponphil.litepan_0.5.7.0004.upk",
-          "size": 16378823,
-          "sha256": "423d93c03ab49ed7579dbc9b37498fd08698bf9470ac2cf69f6763c36e4c6e94"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v1.0.0/amd64_nasync_com.ponphil.litepan_1.0.0.0005.upk",
+          "file_name": "amd64_nasync_com.ponphil.litepan_1.0.0.0005.upk",
+          "size": 16450568,
+          "sha256": "a9e51a8d87d48528b7b6443887cb5ebf6ba96502786995267d79a0340da34daf"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v0.5.7-Beta/arm64_nasync_com.ponphil.litepan_0.5.7.0004.upk",
-          "file_name": "arm64_nasync_com.ponphil.litepan_0.5.7.0004.upk",
-          "size": 14840177,
-          "sha256": "cb17634b1a7ed4d35e4ccf97a86b4837ea0fc999a1cbac103083f8efae604361"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/litepan/v1.0.0/arm64_nasync_com.ponphil.litepan_1.0.0.0005.upk",
+          "file_name": "arm64_nasync_com.ponphil.litepan_1.0.0.0005.upk",
+          "size": 14916160,
+          "sha256": "5ac6fb1c511501c738223da4ff27944084bee31fa2af3c24351e51744e7e773b"
         }
       ]
     },
@@ -945,17 +945,17 @@
       "display_name": "MariaDB",
       "description": "MariaDB 11.4 LTS —— 开源关系型数据库的绿联原生应用版本， 为 NAS 上的其它应用（Halo、WordPress、Nextcloud 等）或局域网里的客户端 提供兼容 MySQL 的数据库服务。自带的管理页面用来查看运行状态与连接信息、 修改 root 密码；日常的建库建表请用你惯用的客户端 （Navicat、DBeaver、phpMyAdmin 等）。 运行库全部随包携带，不会往系统里装任何东西。",
       "homepage_url": "https://mariadb.org",
-      "updated_at": "2026-11-15",
+      "updated_at": "2026-12-24",
       "version": "11.4.12",
-      "upk_version": "11.4.12.0012",
-      "release_tag": "mariadb/11.4.12.0012",
+      "upk_version": "11.4.12.0013",
+      "release_tag": "mariadb/v11.4.12-r1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/11.4.12.0012/amd64_nasync_com.personal.mariadb_11.4.12.0012.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/11.4.12.0012/arm64_nasync_com.personal.mariadb_11.4.12.0012.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/v11.4.12-r1/amd64_nasync_com.personal.mariadb_11.4.12.0013.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/v11.4.12-r1/arm64_nasync_com.personal.mariadb_11.4.12.0013.upk"
       },
       "service_port": 23306,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/mariadb/com.personal.mariadb/rootfs_common/icon.png",
-      "download_count": 23,
+      "download_count": 25,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -974,18 +974,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/11.4.12.0012/amd64_nasync_com.personal.mariadb_11.4.12.0012.upk",
-          "file_name": "amd64_nasync_com.personal.mariadb_11.4.12.0012.upk",
-          "size": 18565172,
-          "sha256": "0ed260b62c2d13d3d05a3467cb3d56d44a78b8bbb80727bfee7dccaa85381d0b"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/v11.4.12-r1/amd64_nasync_com.personal.mariadb_11.4.12.0013.upk",
+          "file_name": "amd64_nasync_com.personal.mariadb_11.4.12.0013.upk",
+          "size": 18542927,
+          "sha256": "3fd1d65c8aead70292b2ecb673e0ba5611e5f82f383240f64c60fab8332fae1d"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/11.4.12.0012/arm64_nasync_com.personal.mariadb_11.4.12.0012.upk",
-          "file_name": "arm64_nasync_com.personal.mariadb_11.4.12.0012.upk",
-          "size": 16734740,
-          "sha256": "f104bbeb3984535a6a74ce140b63a3a6295b57decec229e2448aecebb99646b5"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/mariadb/v11.4.12-r1/arm64_nasync_com.personal.mariadb_11.4.12.0013.upk",
+          "file_name": "arm64_nasync_com.personal.mariadb_11.4.12.0013.upk",
+          "size": 16715173,
+          "sha256": "3e5718f366fc5c2aceeae2eb33a255e07d569d7d010e8eac3f29f45d611def62"
         }
       ]
     },
@@ -2576,7 +2576,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 38,
+      "download_count": 39,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2624,7 +2624,7 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
-      "download_count": 19,
+      "download_count": 22,
       "app_type": "native",
       "category": "media",
       "platforms": [
