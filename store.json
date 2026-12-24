@@ -2616,11 +2616,11 @@
       "homepage_url": "https://github.com/Amitk2108/tiviate",
       "updated_at": "2026-12-24",
       "version": "0.9.7",
-      "upk_version": "0.9.7.0032",
-      "release_tag": "xiqilive/0.9.7.0032",
+      "upk_version": "0.9.7.0037",
+      "release_tag": "xiqilive/0.9.7.0037",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/arm64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk"
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
@@ -2636,18 +2636,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-          "file_name": "amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-          "size": 5650046,
-          "sha256": "55e5582bbfa673a9a45524e5a1da8aedf6685b6cd7b346b12f009aff44234531"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+          "file_name": "amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+          "size": 5657485,
+          "sha256": "7382e85c5d4ba741ae5e98ef6bcbd2cebaaf253098cdc61f141881358f594e92"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/arm64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-          "file_name": "arm64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-          "size": 5237298,
-          "sha256": "077b9352094854aa81c4997f399ceebaea2197ceb981a00672aa26e8194b7618"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+          "file_name": "arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+          "size": 5242257,
+          "sha256": "298c900f59201537119686eaad9858ad4de309ac844946993307be5eaba816dd"
         }
       ]
     }
