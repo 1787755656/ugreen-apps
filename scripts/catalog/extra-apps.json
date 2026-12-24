@@ -844,11 +844,11 @@
       "homepage_url": "https://github.com/Amitk2108/tiviate",
       "updated_at": "2026-12-24",
       "version": "0.9.7",
-      "upk_version": "0.9.7.0032",
-      "release_tag": "xiqilive/0.9.7.0032",
+      "upk_version": "0.9.7.0037",
+      "release_tag": "xiqilive/0.9.7.0037",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0032/arm64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk"
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
