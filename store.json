@@ -2616,11 +2616,11 @@
       "homepage_url": "https://github.com/Amitk2108/tiviate",
       "updated_at": "2026-12-24",
       "version": "0.9.7",
-      "upk_version": "0.9.7.0022",
-      "release_tag": "xiqilive/0.9.7.0022",
+      "upk_version": "0.9.7.0023",
+      "release_tag": "xiqilive/0.9.7.0023",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0022/amd64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0022/arm64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0023/amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0023/arm64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk"
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
@@ -2631,7 +2631,25 @@
         "amd64",
         "arm64"
       ],
-      "build_source": "manual"
+      "build_source": "manual",
+      "assets": [
+        {
+          "kind": "upk",
+          "platform": "amd64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0023/amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk",
+          "file_name": "amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk",
+          "size": 5647933,
+          "sha256": "dc6ce91fae6c2aa320e7f2da28428c383b07660f88fa70ea4c3380dcca555417"
+        },
+        {
+          "kind": "upk",
+          "platform": "arm64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0023/arm64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk",
+          "file_name": "arm64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk",
+          "size": 5235301,
+          "sha256": "aa6961ade283fbe8a4fca3f3f2deb90a9d36baf7329d112a4be3d0b6756c8af7"
+        }
+      ]
     }
   ]
 }
