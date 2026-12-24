@@ -2600,7 +2600,7 @@
       },
       "service_port": 21320,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugosinstaller-icon.png",
-      "download_count": 22,
+      "download_count": 23,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2624,32 +2624,14 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
-      "download_count": 10,
+      "download_count": 19,
       "app_type": "native",
       "category": "media",
       "platforms": [
         "amd64",
         "arm64"
       ],
-      "build_source": "manual",
-      "assets": [
-        {
-          "kind": "upk",
-          "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
-          "file_name": "amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
-          "size": 5657485,
-          "sha256": "7382e85c5d4ba741ae5e98ef6bcbd2cebaaf253098cdc61f141881358f594e92"
-        },
-        {
-          "kind": "upk",
-          "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/xiqilive/0.9.7.0037/arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
-          "file_name": "arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk",
-          "size": 5242257,
-          "sha256": "298c900f59201537119686eaad9858ad4de309ac844946993307be5eaba816dd"
-        }
-      ]
+      "build_source": "manual"
     }
   ]
 }

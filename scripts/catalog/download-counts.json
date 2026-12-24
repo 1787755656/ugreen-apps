@@ -1,10 +1,16 @@
 {
   "app.tiviate.xiqilive": {
     "assets": {
-      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 3,
-      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 0,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 4,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 2,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk": 1,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk": 1,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk": 0,
       "arm64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 7,
-      "arm64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 0
+      "arm64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 2,
+      "arm64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk": 1,
+      "arm64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk": 1,
+      "arm64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk": 0
     },
     "baseline": 0
   },
@@ -475,7 +481,7 @@
   },
   "com.personal.ugosinstaller": {
     "assets": {
-      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 15,
+      "amd64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 16,
       "arm64_nasync_com.personal.ugosinstaller_0.1.0.0025.upk": 7
     },
     "baseline": 0
