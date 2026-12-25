@@ -16,7 +16,7 @@
       },
       "service_port": 28737,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/100zip/com.personal.100zip/rootfs_common/icon.png",
-      "download_count": 37,
+      "download_count": 39,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -104,17 +104,17 @@
       "display_name": "ass (ANI-RSS)",
       "description": "基于 RSS 自动追番、订阅、下载、刮削与洗版（上游 ANI-RSS）。应用内置 Eclipse Temurin JRE，无需 NAS 安装系统 Java。默认账号 admin / admin， 登录后请及时修改密码。请在应用设置中授权媒体/下载共享目录，并在 WebUI 中配置下载路径与下载器。",
       "homepage_url": "https://github.com/wushuo894/ani-rss",
-      "updated_at": "2026-12-24",
-      "version": "4.1.4",
-      "upk_version": "4.1.4.0039",
-      "release_tag": "ani-rss/v4.1.4",
+      "updated_at": "2026-12-25",
+      "version": "4.1.6",
+      "upk_version": "4.1.6.0040",
+      "release_tag": "ani-rss/v4.1.6",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.4/amd64_nasync_com.wushuo.anirss_4.1.4.0039.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.4/arm64_nasync_com.wushuo.anirss_4.1.4.0039.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.6/amd64_nasync_com.wushuo.anirss_4.1.6.0040.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.6/arm64_nasync_com.wushuo.anirss_4.1.6.0040.upk"
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
-      "download_count": 73,
+      "download_count": 75,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
@@ -133,18 +133,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.4/amd64_nasync_com.wushuo.anirss_4.1.4.0039.upk",
-          "file_name": "amd64_nasync_com.wushuo.anirss_4.1.4.0039.upk",
-          "size": 96287129,
-          "sha256": "beaf381e1d6aa6bdb1ef8406a013c5a7dcdf07629d5a78909d2d9b3524734b00"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.6/amd64_nasync_com.wushuo.anirss_4.1.6.0040.upk",
+          "file_name": "amd64_nasync_com.wushuo.anirss_4.1.6.0040.upk",
+          "size": 96298056,
+          "sha256": "979049f2319bc9621930597e3532ce63a56600a5af86e951399c1e72edef2a79"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.4/arm64_nasync_com.wushuo.anirss_4.1.4.0039.upk",
-          "file_name": "arm64_nasync_com.wushuo.anirss_4.1.4.0039.upk",
-          "size": 94630246,
-          "sha256": "b438ba37e7d8fd6cd1c45ae16016633d8af02309c616caa85a3de70503a4e7e6"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/ani-rss/v4.1.6/arm64_nasync_com.wushuo.anirss_4.1.6.0040.upk",
+          "file_name": "arm64_nasync_com.wushuo.anirss_4.1.6.0040.upk",
+          "size": 94640661,
+          "sha256": "fc1bc22bf3974354e1300e95f5d84690a4205ca654d06ffaa0afb990e07f6280"
         }
       ]
     },
@@ -360,7 +360,7 @@
       },
       "service_port": 23079,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/deepseek-harness/com.personal.deepseekharness/rootfs_common/icon.png",
-      "download_count": 77,
+      "download_count": 78,
       "app_type": "docker",
       "category": "ai",
       "build_source": "ci",
@@ -549,7 +549,7 @@
       },
       "service_port": 20858,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/idphotos/com.chuan.idphotos/rootfs_common/icon.png",
-      "download_count": 40,
+      "download_count": 41,
       "app_type": "docker",
       "category": "ai",
       "build_source": "ci",
@@ -641,7 +641,7 @@
       },
       "service_port": 25340,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/librespeed/com.personal.librespeed/rootfs_common/icon.png",
-      "download_count": 29,
+      "download_count": 31,
       "app_type": "native",
       "category": "network",
       "build_source": "ci",
@@ -826,7 +826,7 @@
       },
       "service_port": 28300,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/lunatv/com.personal.lunatv/rootfs_common/icon.png",
-      "download_count": 93,
+      "download_count": 94,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -955,7 +955,7 @@
       },
       "service_port": 23306,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/mariadb/com.personal.mariadb/rootfs_common/icon.png",
-      "download_count": 25,
+      "download_count": 26,
       "app_type": "native",
       "category": "system",
       "build_source": "ci",
@@ -1090,7 +1090,7 @@
       },
       "service_port": 28966,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/myip/com.personal.myip/rootfs_common/icon.png",
-      "download_count": 60,
+      "download_count": 61,
       "app_type": "native",
       "category": "network",
       "build_source": "ci",
@@ -1594,13 +1594,13 @@
       "display_name": "qBittorrent (superng6)",
       "description": "免费开源的 BitTorrent 下载客户端，内置网页控制界面，支持磁力链接、种子文件、 RSS 订阅自动下载、下载队列与限速、做种比例控制。默认配置针对国内网络做过调整： 中文界面、内置一大批公共 tracker 并可在每次启动时自动更新、放开队列上限， 并自带 IP 地理数据库（无需联网即可显示 Peer 归属地）。 首次登录用户名 admin、密码 adminadmin，登录后请立即在「工具 → 选项 → Web UI」里修改。 需要在设置里选一个下载保存目录；想要更好的速度，请在路由器上把 BT 监听端口 转发到 NAS。注意：网页界面的端口对局域网开放，请务必设置一个强密码。 搜索插件需要 Python，本应用的运行环境里没有 Python，因此搜索功能不可用。",
       "homepage_url": "https://hub.docker.com/r/superng6/qbittorrent",
-      "updated_at": "2026-11-25",
-      "version": "5.3.1",
-      "upk_version": "5.3.1.0007",
-      "release_tag": "qbittorrent-ng6/v5.3.1_v2.1.3",
+      "updated_at": "2026-12-25",
+      "version": "5.3.2",
+      "upk_version": "5.3.2.0008",
+      "release_tag": "qbittorrent-ng6/v5.3.2_v2.1.3",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.1_v2.1.3/amd64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.1_v2.1.3/arm64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.2_v2.1.3/amd64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.2_v2.1.3/arm64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk"
       },
       "service_port": 18081,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/qbittorrent-ng6/com.superng6.qbittorrent/rootfs_common/icon.png",
@@ -1623,18 +1623,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.1_v2.1.3/amd64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk",
-          "file_name": "amd64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk",
-          "size": 35716111,
-          "sha256": "516cb2794139e0f30413b7614a3737134818e28838593c8c371ddc6cb26cd501"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.2_v2.1.3/amd64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk",
+          "file_name": "amd64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk",
+          "size": 36088621,
+          "sha256": "d61670b3f95603024b345761e011a6b9ceac34119978947179abae93c8123eb6"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.1_v2.1.3/arm64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk",
-          "file_name": "arm64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk",
-          "size": 34261318,
-          "sha256": "42d1f6bfc7e1ad6367b600c4104421c6e1b8eba64ae786c9fe936a7c326bd8c9"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/qbittorrent-ng6/v5.3.2_v2.1.3/arm64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk",
+          "file_name": "arm64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk",
+          "size": 34573696,
+          "sha256": "96d114fd61e8ef9782f7a29ee7782df66d81315426b87c09da0c15e9f161e437"
         }
       ]
     },
@@ -1892,7 +1892,7 @@
       },
       "service_port": 28750,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ugtheme/com.personal.ugtheme/rootfs_common/icon.png",
-      "download_count": 131,
+      "download_count": 132,
       "app_type": "docker",
       "category": "system",
       "build_source": "ci",
@@ -2018,7 +2018,7 @@
       },
       "service_port": 21120,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/liteparser-icon.png",
-      "download_count": 68,
+      "download_count": 69,
       "app_type": "native",
       "category": "download",
       "platforms": [
@@ -2043,7 +2043,7 @@
       },
       "service_port": 28083,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/junyaoktv-icon.png",
-      "download_count": 33,
+      "download_count": 34,
       "app_type": "native",
       "category": "media",
       "platforms": [
@@ -2403,7 +2403,7 @@
       },
       "service_port": 28914,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugnasclubmobile-icon.png",
-      "download_count": 61,
+      "download_count": 62,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2552,7 +2552,7 @@
       },
       "service_port": 21160,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugmsgbot-icon.png",
-      "download_count": 38,
+      "download_count": 39,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2576,7 +2576,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 39,
+      "download_count": 41,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2600,7 +2600,7 @@
       },
       "service_port": 21320,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugosinstaller-icon.png",
-      "download_count": 23,
+      "download_count": 25,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2624,7 +2624,7 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
-      "download_count": 23,
+      "download_count": 40,
       "app_type": "native",
       "category": "media",
       "platforms": [
