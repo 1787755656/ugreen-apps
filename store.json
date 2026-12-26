@@ -114,7 +114,7 @@
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
-      "download_count": 75,
+      "download_count": 79,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
@@ -360,7 +360,7 @@
       },
       "service_port": 23079,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/deepseek-harness/com.personal.deepseekharness/rootfs_common/icon.png",
-      "download_count": 78,
+      "download_count": 80,
       "app_type": "docker",
       "category": "ai",
       "build_source": "ci",
@@ -734,7 +734,7 @@
       },
       "service_port": 25211,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/litepan/com.ponphil.litepan/rootfs_common/icon.png",
-      "download_count": 16,
+      "download_count": 17,
       "app_type": "native",
       "category": "content",
       "build_source": "ci",
@@ -1604,7 +1604,7 @@
       },
       "service_port": 18081,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/qbittorrent-ng6/com.superng6.qbittorrent/rootfs_common/icon.png",
-      "download_count": 13,
+      "download_count": 15,
       "app_type": "native",
       "category": "download",
       "build_source": "ci",
@@ -1839,13 +1839,13 @@
       "display_name": "Trilium 笔记",
       "description": "装在 NAS 上的分层笔记与个人知识库。支持富文本、Markdown、代码、表格、 画布、思维导图、关系图、日历、Excalidraw 与 PDF 预览，带全文搜索、 属性查询、笔记版本历史和脚本扩展；数据全部保存在本机，多端打开同一个地址即可同步。 首次打开需要先设置管理员密码，之后凭该密码登录。",
       "homepage_url": "https://github.com/TriliumNext/Trilium",
-      "updated_at": "2026-12-12",
-      "version": "108.1.0",
-      "upk_version": "108.1.0.0008",
-      "release_tag": "trilium/v0.108.1",
+      "updated_at": "2026-12-26",
+      "version": "109.0.0",
+      "upk_version": "109.0.0.0009",
+      "release_tag": "trilium/v0.109.0",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/arm64_nasync_com.personal.trilium_108.1.0.0008.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.109.0/amd64_nasync_com.personal.trilium_109.0.0.0009.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.109.0/arm64_nasync_com.personal.trilium_109.0.0.0009.upk"
       },
       "service_port": 28186,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/trilium/com.personal.trilium/rootfs_common/icon.png",
@@ -1862,18 +1862,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
-          "file_name": "amd64_nasync_com.personal.trilium_108.1.0.0008.upk",
-          "size": 98930301,
-          "sha256": "8473c0c7b835de1e9546103afc41fad7f38980cbec782d1406851411ca4b362c"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.109.0/amd64_nasync_com.personal.trilium_109.0.0.0009.upk",
+          "file_name": "amd64_nasync_com.personal.trilium_109.0.0.0009.upk",
+          "size": 99794693,
+          "sha256": "95ddf8039474a49a0a92c2549b7eb8c7cf70c4ecdad048431412d0f8bfe5e2c8"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.108.1/arm64_nasync_com.personal.trilium_108.1.0.0008.upk",
-          "file_name": "arm64_nasync_com.personal.trilium_108.1.0.0008.upk",
-          "size": 97543796,
-          "sha256": "b52f15f16008c2dc3b8e04115fcc6c43814e1671b41201866056bcc549c66e77"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/trilium/v0.109.0/arm64_nasync_com.personal.trilium_109.0.0.0009.upk",
+          "file_name": "arm64_nasync_com.personal.trilium_109.0.0.0009.upk",
+          "size": 98298416,
+          "sha256": "e1055efe673a7d6f171328b080ce4114e2c0d01a0de8a846e3f6e82c77022225"
         }
       ]
     },
@@ -2624,7 +2624,7 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/xiqilive-icon.png",
-      "download_count": 40,
+      "download_count": 49,
       "app_type": "native",
       "category": "media",
       "platforms": [
