@@ -218,12 +218,12 @@
   },
   "com.personal.deepseekharness": {
     "assets": {
-      "amd64_nasync_com.personal.deepseekharness_0.2.2.0006.upk": 39,
       "amd64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 5,
-      "arm64_nasync_com.personal.deepseekharness_0.2.2.0006.upk": 21,
-      "arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 3
+      "amd64_nasync_com.personal.deepseekharness_0.4.0.0008.upk": 0,
+      "arm64_nasync_com.personal.deepseekharness_0.3.0.0007.upk": 3,
+      "arm64_nasync_com.personal.deepseekharness_0.4.0.0008.upk": 0
     },
-    "baseline": 15
+    "baseline": 75
   },
   "com.personal.dnet": {
     "assets": {
@@ -237,7 +237,9 @@
   "com.personal.easytier": {
     "assets": {
       "amd64_nasync_com.personal.easytier_2.6.4.0003.upk": 4,
-      "arm64_nasync_com.personal.easytier_2.6.4.0003.upk": 3
+      "amd64_nasync_com.personal.easytier_2.7.2.0004.upk": 0,
+      "arm64_nasync_com.personal.easytier_2.6.4.0003.upk": 3,
+      "arm64_nasync_com.personal.easytier_2.7.2.0004.upk": 0
     },
     "baseline": 0
   },
@@ -322,9 +324,9 @@
   "com.personal.mook": {
     "assets": {
       "amd64_nasync_com.personal.mook_0.6.1.0007.upk": 7,
-      "amd64_nasync_com.personal.mook_0.6.2.0008.upk": 0,
+      "amd64_nasync_com.personal.mook_0.6.2.0008.upk": 1,
       "arm64_nasync_com.personal.mook_0.6.1.0007.upk": 5,
-      "arm64_nasync_com.personal.mook_0.6.2.0008.upk": 0
+      "arm64_nasync_com.personal.mook_0.6.2.0008.upk": 1
     },
     "baseline": 53
   },
@@ -432,9 +434,9 @@
   "com.personal.sub2api": {
     "assets": {
       "amd64_nasync_com.personal.sub2api_0.2.32.0028.upk": 1,
-      "amd64_nasync_com.personal.sub2api_0.2.33.0029.upk": 0,
+      "amd64_nasync_com.personal.sub2api_0.2.33.0029.upk": 1,
       "arm64_nasync_com.personal.sub2api_0.2.32.0028.upk": 1,
-      "arm64_nasync_com.personal.sub2api_0.2.33.0029.upk": 0
+      "arm64_nasync_com.personal.sub2api_0.2.33.0029.upk": 1
     },
     "baseline": 58
   },
@@ -583,9 +585,9 @@
   "com.wushuo.anirss": {
     "assets": {
       "amd64_nasync_com.wushuo.anirss_4.1.6.0040.upk": 1,
-      "amd64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 0,
+      "amd64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 1,
       "arm64_nasync_com.wushuo.anirss_4.1.6.0040.upk": 3,
-      "arm64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 0
+      "arm64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 1
     },
     "baseline": 75
   },
