@@ -996,6 +996,49 @@
           "sha256": "734370594049fbf50435ad651877558c6c27bd24dcaeb4545043eb8ba571a002"
         }
       ]
+    },
+    {
+      "appname": "com.personal.pvzjs",
+      "display_name": "植物大战僵尸 · 魔改版",
+      "description": "纯 HTML+CSS+JavaScript 编写的童年经典植物大战僵尸网页游戏（魔改版），由 Azure12355 基于江南游戏开发社原始版本二次开发，完整离线运行在 NAS 本机。\n保留原版风格，并加入杂交植物、变异僵尸、中国馆模式、特色迷你小游戏、上百个关卡以及游戏调速、自动阳光等辅助选项。\n打开后在绿联桌面内嵌窗口中直接游玩，无需联网或账号。游戏进度和设置保存在浏览器的 Cookie 中，换浏览器或清理站点数据会丢失进度；建议固定使用同一个浏览器和地址访问。上游代码遵循非盈利的长江开源协议，本包未改动游戏玩法，仅移除了页面底部一行第三方统计外链并保留完整协议副本。",
+      "homepage_url": "https://github.com/Azure12355/game-plant-vs-zombies",
+      "updated_at": "2026-12-31",
+      "version": "1.0.0",
+      "upk_version": "1.0.0.0003",
+      "release_tag": "pvzjs/1.0.0.0003",
+      "download_urls": {
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk"
+      },
+      "service_port": 0,
+      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/pvzjs-icon.png",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "game",
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "release_notes": "inner 内嵌窗口版：补全发布者链接，修正 Linux 下两处资源文件名大小写不一致导致的 404，移除第三方统计外链，保留上游完整玩法与非盈利长江开源协议。",
+      "build_source": "manual",
+      "assets": [
+        {
+          "kind": "upk",
+          "platform": "amd64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
+          "file_name": "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
+          "size": 56500982,
+          "sha256": "54bfd9d02cdf2d4d424ffcab824175be0046fd7cedb3a404c1f393125f176cd8"
+        },
+        {
+          "kind": "upk",
+          "platform": "arm64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
+          "file_name": "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
+          "size": 56155388,
+          "sha256": "ca7c7671b7ab142079b9d0af999652e8d3efbdcd39e778691cc18d883c5473ee"
+        }
+      ]
     }
   ]
 }
