@@ -273,6 +273,13 @@
     },
     "baseline": 0
   },
+  "com.personal.jupyter": {
+    "assets": {
+      "amd64_nasync_com.personal.jupyter_1.0.0.0004.upk": 0,
+      "arm64_nasync_com.personal.jupyter_1.0.0.0004.upk": 0
+    },
+    "baseline": 0
+  },
   "com.personal.librespeed": {
     "assets": {
       "amd64_nasync_com.personal.librespeed_1.1.6.0002.upk": 23,
@@ -437,8 +444,8 @@
   },
   "com.personal.sqlitemanage": {
     "assets": {
-      "amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 0,
-      "arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 0
+      "amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 2,
+      "arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 2
     },
     "baseline": 0
   },
