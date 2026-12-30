@@ -2715,6 +2715,61 @@
       ],
       "post_install_note": "在桌面端打开即可使用；可在应用「设置」中指定 NAS 工作目录，修改后需停止并重新启动应用。",
       "build_source": "manual"
+    },
+    {
+      "appname": "com.personal.motrix",
+      "display_name": "Motrix 下载器",
+      "description": "Motrix 是一款内置 Aria2 Next 引擎的下载管理应用，支持 HTTP/HTTPS、批量链接、种子与磁力，提供文件确认、分类、限速、回收站与带 token 的 JSON-RPC 远程推送。首次打开默认管理密码为 12345678（可在应用设置中指定自定义初始密码，密码记录在应用数据目录的「管理密码.txt」）。下载目录需在应用中心「设置」中勾选授权，修改后停止并重新启动应用生效。",
+      "homepage_url": "https://github.com/RockerHX/motrix-fnos",
+      "updated_at": "2026-12-31",
+      "version": "2.0.9",
+      "upk_version": "2.0.9.0008",
+      "release_tag": "motrix/2.0.9.0008",
+      "download_urls": {
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/motrix/2.0.9.0008/amd64_nasync_com.personal.motrix_2.0.9.0008.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/motrix/2.0.9.0008/arm64_nasync_com.personal.motrix_2.0.9.0008.upk"
+      },
+      "service_port": 0,
+      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/motrix-icon.png",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "download",
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "build_source": "manual",
+      "install_params": [
+        {
+          "key": "DOWNLOAD_DIRS",
+          "name": "授权下载目录",
+          "description": "选中的目录会获得沙箱读写权限并注册为 Motrix 授权下载目录，可多选。修改后需到应用中心「停止→启动」一次生效。"
+        },
+        {
+          "key": "WEB_PASSWORD",
+          "name": "管理页面初始密码",
+          "description": "仅在首次安装、尚未设置管理密码时生效（8–128 字符）。留空则默认 12345678；已设置的密码不会被覆盖，日常改密在应用网页内完成。"
+        }
+      ],
+      "post_install_note": "首次打开默认管理密码 12345678；下载目录请在应用中心「设置」勾选并停止→启动一次生效。",
+      "assets": [
+        {
+          "kind": "upk",
+          "platform": "amd64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/motrix/2.0.9.0008/amd64_nasync_com.personal.motrix_2.0.9.0008.upk",
+          "file_name": "amd64_nasync_com.personal.motrix_2.0.9.0008.upk",
+          "size": 14229454,
+          "sha256": "17912d2b393ce4b0d167f044034f1606b6131824e5e9c6b08fc5464fc517ebb9"
+        },
+        {
+          "kind": "upk",
+          "platform": "arm64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/motrix/2.0.9.0008/arm64_nasync_com.personal.motrix_2.0.9.0008.upk",
+          "file_name": "arm64_nasync_com.personal.motrix_2.0.9.0008.upk",
+          "size": 13407155,
+          "sha256": "734370594049fbf50435ad651877558c6c27bd24dcaeb4545043eb8ba571a002"
+        }
+      ]
     }
   ]
 }
