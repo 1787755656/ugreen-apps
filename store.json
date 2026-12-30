@@ -2793,7 +2793,6 @@
         "amd64",
         "arm64"
       ],
-      "release_notes": "inner 内嵌窗口版：补全发布者链接，修正 Linux 下两处资源文件名大小写不一致导致的 404，移除第三方统计外链，保留上游完整玩法与非盈利长江开源协议。",
       "build_source": "manual",
       "assets": [
         {
