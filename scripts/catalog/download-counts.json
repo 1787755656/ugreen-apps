@@ -275,8 +275,8 @@
   },
   "com.personal.jupyter": {
     "assets": {
-      "amd64_nasync_com.personal.jupyter_1.0.0.0004.upk": 0,
-      "arm64_nasync_com.personal.jupyter_1.0.0.0004.upk": 0
+      "amd64_nasync_com.personal.jupyter_1.0.0.0004.upk": 1,
+      "arm64_nasync_com.personal.jupyter_1.0.0.0004.upk": 1
     },
     "baseline": 0
   },
@@ -340,6 +340,13 @@
       "arm64_nasync_com.personal.mook_0.6.2.0008.upk": 1
     },
     "baseline": 53
+  },
+  "com.personal.motrix": {
+    "assets": {
+      "amd64_nasync_com.personal.motrix_2.0.9.0008.upk": 0,
+      "arm64_nasync_com.personal.motrix_2.0.9.0008.upk": 0
+    },
+    "baseline": 0
   },
   "com.personal.myip": {
     "assets": {
