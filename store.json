@@ -2683,6 +2683,38 @@
         }
       ],
       "build_source": "manual"
+    },
+    {
+      "appname": "com.personal.jupyter",
+      "display_name": "JupyterLab",
+      "description": "在绿联 NAS 内运行 JupyterLab 交互式 Python 开发环境（桌面内嵌模式）。内置 Python 3.11.18 与 ipykernel，支持 Notebook、代码控制台、文件编辑与 Python 内核，无需额外安装 Python 环境。数据默认保存在应用数据目录，也可在安装配置中指定 NAS 工作目录。",
+      "homepage_url": "https://jupyter.org",
+      "updated_at": "2026-12-31",
+      "version": "1.0.0",
+      "upk_version": "1.0.0.0004",
+      "release_tag": "jupyter/1.0.0.0004",
+      "download_urls": {
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/jupyter/1.0.0.0004/amd64_nasync_com.personal.jupyter_1.0.0.0004.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/jupyter/1.0.0.0004/arm64_nasync_com.personal.jupyter_1.0.0.0004.upk"
+      },
+      "service_port": 0,
+      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/jupyter-icon.png",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "system",
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "install_params": [
+        {
+          "key": "JUPYTER_WORKSPACE",
+          "name": "工作目录",
+          "description": "选择 Notebook 与 Python 文件存放的文件夹；留空时使用应用内部数据目录中的 workspace。修改后需停止并重新启动应用。"
+        }
+      ],
+      "post_install_note": "在桌面端打开即可使用；可在应用「设置」中指定 NAS 工作目录，修改后需停止并重新启动应用。",
+      "build_source": "manual"
     }
   ]
 }
