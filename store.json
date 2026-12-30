@@ -2699,7 +2699,7 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/jupyter-icon.png",
-      "download_count": 2,
+      "download_count": 4,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2731,7 +2731,7 @@
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/motrix-icon.png",
-      "download_count": 0,
+      "download_count": 4,
       "app_type": "native",
       "category": "download",
       "platforms": [
