@@ -213,7 +213,7 @@
       },
       "service_port": 25900,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/chromium/com.personal.chromium/rootfs_common/icon.png",
-      "download_count": 91,
+      "download_count": 93,
       "app_type": "docker",
       "category": "browser",
       "build_source": "ci",
@@ -1176,7 +1176,7 @@
       },
       "service_port": 24533,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/navidrome/com.personal.navidrome/rootfs_common/icon.png",
-      "download_count": 32,
+      "download_count": 33,
       "app_type": "native",
       "category": "media",
       "build_source": "ci",
@@ -2576,7 +2576,7 @@
       },
       "service_port": 21313,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/ugstoreadmin-icon.png",
-      "download_count": 45,
+      "download_count": 46,
       "app_type": "native",
       "category": "system",
       "platforms": [
@@ -2630,6 +2630,57 @@
       "platforms": [
         "amd64",
         "arm64"
+      ],
+      "build_source": "manual"
+    },
+    {
+      "appname": "com.personal.sqlitemanage",
+      "display_name": "SQLite 管理工具",
+      "description": "简洁高效的 SQLite 数据库 Web 管理工具。支持同时管理多个数据库，在线浏览与编辑数据、查看和修改表结构及字段备注、创建与删除索引、执行 SQL 查询、导入导出 JSON/CSV 与下载数据库文件，并支持电脑与手机端自适应。",
+      "homepage_url": "https://github.com/TechFunWay/sqlite-manage",
+      "updated_at": "2026-12-31",
+      "version": "1.5.0",
+      "upk_version": "1.5.0.0002",
+      "release_tag": "sqlitemanage/1.5.0.0002",
+      "download_urls": {
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/sqlitemanage/1.5.0.0002/amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/sqlitemanage/1.5.0.0002/arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk"
+      },
+      "service_port": 0,
+      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/sqlitemanage-icon.png",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "system",
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "install_params": [
+        {
+          "key": "SQLITE_SHARE_DIRS",
+          "name": "数据库文件夹",
+          "description": "选择存放 SQLite 数据库文件的文件夹，可多选；留空则仅能访问应用自身数据目录。"
+        }
+      ],
+      "post_install_note": "首次打开请注册管理员账号；可在应用中心「配置」授权数据库文件夹。",
+      "release_notes": "UGOS Pro 原生内嵌窗口版：多数据库管理、表结构与字段备注、单元格编辑、SQL 查询、JSON/CSV 导入导出。",
+      "assets": [
+        {
+          "kind": "upk",
+          "platform": "amd64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sqlitemanage/1.5.0.0002/amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk",
+          "file_name": "amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk",
+          "size": 6089085,
+          "sha256": "aad9a83d56ab5d91ca9d5da0a54783b20273c0e93fff5f325af125a4739699e9"
+        },
+        {
+          "kind": "upk",
+          "platform": "arm64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/sqlitemanage/1.5.0.0002/arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk",
+          "file_name": "arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk",
+          "size": 5391029,
+          "sha256": "f95bb2ab1915b4b27c9624d7cc25c3e71f022946803d8e4c1ace967d9691d827"
+        }
       ],
       "build_source": "manual"
     }

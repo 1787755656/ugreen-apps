@@ -172,7 +172,7 @@
   },
   "com.personal.atou.ugstoreadmin": {
     "assets": {
-      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 29,
+      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 30,
       "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 16
     },
     "baseline": 0
@@ -193,7 +193,7 @@
   },
   "com.personal.chromium": {
     "assets": {
-      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 45,
+      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 47,
       "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 46
     },
     "baseline": 0
@@ -346,7 +346,7 @@
   "com.personal.navidrome": {
     "assets": {
       "amd64_nasync_com.personal.navidrome_0.64.2.0004.upk": 2,
-      "amd64_nasync_com.personal.navidrome_0.64.2.0005.upk": 18,
+      "amd64_nasync_com.personal.navidrome_0.64.2.0005.upk": 19,
       "arm64_nasync_com.personal.navidrome_0.64.2.0004.upk": 1,
       "arm64_nasync_com.personal.navidrome_0.64.2.0005.upk": 11
     },
@@ -432,6 +432,13 @@
       "amd64_nasync_com.personal.redis_8.10.0.0007.upk": 8,
       "arm64_nasync_com.personal.redis_8.10.0.0001.upk": 2,
       "arm64_nasync_com.personal.redis_8.10.0.0007.upk": 1
+    },
+    "baseline": 0
+  },
+  "com.personal.sqlitemanage": {
+    "assets": {
+      "amd64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 0,
+      "arm64_nasync_com.personal.sqlitemanage_1.5.0.0002.upk": 0
     },
     "baseline": 0
   },
