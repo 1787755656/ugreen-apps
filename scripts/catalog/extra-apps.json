@@ -1038,6 +1038,56 @@
           "sha256": "ca7c7671b7ab142079b9d0af999652e8d3efbdcd39e778691cc18d883c5473ee"
         }
       ]
+    },
+    {
+      "appname": "com.personal.aurorabrowser",
+      "display_name": "极光浏览器 Aurora",
+      "description": "Rust 原生网页代理浏览器，内置 Scramjet 与轻量双内核、HTTP/2、左侧垂直标签栏、NAS 直存下载、书签与历史、内置 MCP 智能体接口及访问密码保护。\n打开应用会自动跳转到同一端口的 https 入口；首次使用请在浏览器下载并信任本机根 CA（http://NAS地址:28920/aurora-ca.crt，iPhone 用 aurora-ca.mobileconfig），或在「设置 → 安全与证书」配置 ACME DNS-01 域名证书，以启用完整 Scramjet 内核。未信任自签证书时，浏览器提示「证书无效」可点「高级 → 继续访问」使用轻量内核。首次访问需设置至少 6 位访问密码。代理网页与下载需要公网出站权限，请勿将端口直接暴露公网。",
+      "homepage_url": "https://github.com/huidegit2/Aurora-Browser",
+      "updated_at": "2026-12-31",
+      "version": "1.1.0",
+      "upk_version": "1.1.0.0002",
+      "release_tag": "aurorabrowser/1.1.0.0002",
+      "download_urls": {
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/aurorabrowser/1.1.0.0002/amd64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/aurorabrowser/1.1.0.0002/arm64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk"
+      },
+      "service_port": 28920,
+      "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/aurorabrowser-icon.png",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "browser",
+      "platforms": [
+        "amd64",
+        "arm64"
+      ],
+      "install_params": [
+        {
+          "key": "AURORA_DOWNLOAD_DIRS",
+          "name": "NAS 下载目录",
+          "description": "可选。勾选一个或多个共享目录作为下载保存位置，第一项为默认目录，其余可在应用「设置 → 下载」切换。留空则下载到应用私有数据目录；修改后需停止并重新启动应用。"
+        }
+      ],
+      "post_install_note": "首次访问请设置至少 6 位访问密码；浏览器打开会自动跳转 https。信任本机根 CA 或配置域名证书后可启用完整 Scramjet 内核。占用 28920 及本机回环 28921/28922。",
+      "build_source": "manual",
+      "assets": [
+        {
+          "kind": "upk",
+          "platform": "amd64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/aurorabrowser/1.1.0.0002/amd64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk",
+          "file_name": "amd64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk",
+          "size": 6343455,
+          "sha256": "36a91fdbbd37184b3ce6c565ec694ac63bc08e29e2fcc4359302096d97172bff"
+        },
+        {
+          "kind": "upk",
+          "platform": "arm64",
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/aurorabrowser/1.1.0.0002/arm64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk",
+          "file_name": "arm64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk",
+          "size": 5790867,
+          "sha256": "ff7868d10d191b83a9bb6a46e8b235b476e93f9a26b7f9759267951c8ada4083"
+        }
+      ]
     }
   ]
 }
