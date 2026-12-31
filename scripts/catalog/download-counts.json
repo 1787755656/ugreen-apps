@@ -5,7 +5,7 @@
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 2,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0023.upk": 1,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0032.upk": 1,
-      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk": 35,
+      "amd64_nasync_app.tiviate.xiqilive_0.9.7.0037.upk": 36,
       "amd64_nasync_app.tiviate.xiqilive_0.9.7.0041.upk": 2,
       "arm64_nasync_app.tiviate.xiqilive_0.9.7.0021.upk": 7,
       "arm64_nasync_app.tiviate.xiqilive_0.9.7.0022.upk": 2,
@@ -172,8 +172,15 @@
   },
   "com.personal.atou.ugstoreadmin": {
     "assets": {
-      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 30,
+      "amd64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 31,
       "arm64_nasync_com.personal.atou.ugstoreadmin_0.2.0.0001.upk": 16
+    },
+    "baseline": 0
+  },
+  "com.personal.aurorabrowser": {
+    "assets": {
+      "amd64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk": 0,
+      "arm64_nasync_com.personal.aurorabrowser_1.1.0.0002.upk": 0
     },
     "baseline": 0
   },
@@ -261,7 +268,7 @@
   },
   "com.personal.ittools": {
     "assets": {
-      "amd64_nasync_com.personal.ittools_2024.10.22.0001.upk": 15,
+      "amd64_nasync_com.personal.ittools_2024.10.22.0001.upk": 16,
       "arm64_nasync_com.personal.ittools_2024.10.22.0001.upk": 3
     },
     "baseline": 0
@@ -283,9 +290,9 @@
   "com.personal.librespeed": {
     "assets": {
       "amd64_nasync_com.personal.librespeed_1.1.6.0002.upk": 23,
-      "amd64_nasync_com.personal.librespeed_1.1.7.0003.upk": 9,
+      "amd64_nasync_com.personal.librespeed_1.1.7.0003.upk": 10,
       "arm64_nasync_com.personal.librespeed_1.1.6.0002.upk": 10,
-      "arm64_nasync_com.personal.librespeed_1.1.7.0003.upk": 2
+      "arm64_nasync_com.personal.librespeed_1.1.7.0003.upk": 3
     },
     "baseline": 0
   },
@@ -422,8 +429,8 @@
   },
   "com.personal.pvzjs": {
     "assets": {
-      "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 0,
-      "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 0
+      "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 3,
+      "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 3
     },
     "baseline": 0
   },
@@ -542,7 +549,7 @@
   "com.personal.ugtheme": {
     "assets": {
       "amd64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 29,
-      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 72,
+      "amd64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 73,
       "arm64_nasync_com.personal.ugtheme_1.1.1.0007.upk": 10,
       "arm64_nasync_com.personal.ugtheme_1.2.2.0010.upk": 24
     },
