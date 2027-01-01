@@ -18,8 +18,28 @@ if [ -n "$INPUT_VERSION" ]; then
   VERSION="$INPUT_VERSION"
   UPSTREAM_TAG="v${VERSION}"
 else
-  UPSTREAM_TAG=$(curl -sL "https://api.github.com/repos/AdguardTeam/AdGuardHome/releases/latest" | \
-    jq -r '.tag_name')
+  # CI 上同时有几十个 check-version job 打 GitHub API，匿名调用是 IP 级
+  # 60/h 限流（超限后 .tag_name 为 null，脚本只会报 "Failed to resolve
+  # version" 看不出根因）。workflow 已注入 GH_TOKEN，带上是 5000/h。
+  API_URL="https://api.github.com/repos/AdguardTeam/AdGuardHome/releases/latest"
+  CURL_ARGS=(
+    --fail --silent --show-error --location
+    --retry 3 --retry-all-errors --retry-delay 2
+    --connect-timeout 10 --max-time 30
+    -H "Accept: application/vnd.github+json"
+  )
+  if [ -n "${GH_TOKEN:-}" ]; then
+    CURL_ARGS+=(-H "Authorization: Bearer ${GH_TOKEN}")
+  fi
+
+  if ! API_RESPONSE=$(curl "${CURL_ARGS[@]}" "$API_URL"); then
+    echo "Failed to query AdGuardHome latest-release API: $API_URL (rate limit or network error)" >&2
+    exit 1
+  fi
+  if ! UPSTREAM_TAG=$(jq -er '.tag_name // empty' <<<"$API_RESPONSE"); then
+    echo "AdGuardHome latest-release API returned no tag_name" >&2
+    exit 1
+  fi
   VERSION=$(echo "$UPSTREAM_TAG" | sed -E 's/^v//')
 fi
 
