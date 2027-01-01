@@ -55,13 +55,13 @@
       "display_name": "AdGuard Home",
       "description": "AdGuard Home —— 全网络广告与跟踪器拦截 DNS 服务器，无需在每台设备上 安装客户端即可保护家中所有设备。Docker 版开箱即用：DNS 使用标准 53 端口，管理界面固定 3080。首次启动已自动完成初始化——默认管理员账号 admin，默认密码 AdGuard@2026，登录后请立即在设置中修改密码；已预置 国内友好上游（223.5.5.5 / 119.29.29.29）。完成后把路由器或设备的 DNS 指向 NAS 的 IP 即可全局生效。可选「数据目录」参数持久化配置与 查询日志，卸载不丢。镜像基于官方 adguard/adguardhome（含默认配置 播种，已有配置不会被覆盖）。应用内自升级已禁用，升级走应用中心。",
       "homepage_url": "https://github.com/AdguardTeam/AdGuardHome",
-      "updated_at": "2026-12-21",
+      "updated_at": "2027-01-01",
       "version": "1.0.3",
-      "upk_version": "1.0.3.0006",
-      "release_tag": "adguardhome-docker/v1.0.3",
+      "upk_version": "1.0.3.0007",
+      "release_tag": "adguardhome-docker/v1.0.3-r1",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3-r1/amd64_nasync_com.docker.adguardhome_1.0.3.0007.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3-r1/arm64_nasync_com.docker.adguardhome_1.0.3.0007.upk"
       },
       "service_port": 3080,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/adguardhome-docker/com.docker.adguardhome/rootfs_common/icon.png",
@@ -84,18 +84,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
-          "file_name": "amd64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
-          "size": 16783904,
-          "sha256": "918982ee8539a651eb45ed565dd4af6363702dc7a048f2ddadff3101d80c6006"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3-r1/amd64_nasync_com.docker.adguardhome_1.0.3.0007.upk",
+          "file_name": "amd64_nasync_com.docker.adguardhome_1.0.3.0007.upk",
+          "size": 16815616,
+          "sha256": "2ff466059a00b3272c5adcb0c3bfe06db651d9d05c3e32dc2d0bad2ce2a0a452"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3/arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
-          "file_name": "arm64_nasync_com.docker.adguardhome_1.0.3.0006.upk",
-          "size": 16014940,
-          "sha256": "802263a536ac40b37642e9eb3c706743ecb098616d873ad1741b56adf815ec61"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/adguardhome-docker/v1.0.3-r1/arm64_nasync_com.docker.adguardhome_1.0.3.0007.upk",
+          "file_name": "arm64_nasync_com.docker.adguardhome_1.0.3.0007.upk",
+          "size": 16014719,
+          "sha256": "07a06d4177cf9ed5899163d1174d7b4a579eac71889d2fb9f0da7eca4a489c68"
         }
       ]
     },
@@ -114,7 +114,7 @@
       },
       "service_port": 7789,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/apps/ani-rss/com.wushuo.anirss/rootfs_common/icon.png",
-      "download_count": 82,
+      "download_count": 84,
       "app_type": "native",
       "category": "automation",
       "build_source": "ci",
