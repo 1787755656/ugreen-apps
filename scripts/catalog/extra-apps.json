@@ -1004,11 +1004,11 @@
       "homepage_url": "https://github.com/Azure12355/game-plant-vs-zombies",
       "updated_at": "2026-12-31",
       "version": "1.0.0",
-      "upk_version": "1.0.0.0003",
-      "release_tag": "pvzjs/1.0.0.0003",
+      "upk_version": "1.0.0.0004",
+      "release_tag": "pvzjs/1.0.0.0004",
       "download_urls": {
-        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
-        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk"
+        "amd64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0004/amd64_nasync_com.personal.pvzjs_1.0.0.0004.upk",
+        "arm64": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0004/arm64_nasync_com.personal.pvzjs_1.0.0.0004.upk"
       },
       "service_port": 0,
       "icon_url": "https://raw.githubusercontent.com/1787755656/ugreen-apps/main/scripts/catalog/pvzjs-icon.png",
@@ -1024,18 +1024,18 @@
         {
           "kind": "upk",
           "platform": "amd64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
-          "file_name": "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
-          "size": 56500982,
-          "sha256": "54bfd9d02cdf2d4d424ffcab824175be0046fd7cedb3a404c1f393125f176cd8"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0004/amd64_nasync_com.personal.pvzjs_1.0.0.0004.upk",
+          "file_name": "amd64_nasync_com.personal.pvzjs_1.0.0.0004.upk",
+          "size": 56501605,
+          "sha256": "98c5f9b114df090518f178ffedd26001eaf738720202d6d4fc0b47916a3e43f4"
         },
         {
           "kind": "upk",
           "platform": "arm64",
-          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0003/arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
-          "file_name": "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk",
-          "size": 56155388,
-          "sha256": "ca7c7671b7ab142079b9d0af999652e8d3efbdcd39e778691cc18d883c5473ee"
+          "url": "https://github.com/1787755656/ugreen-apps/releases/download/pvzjs/1.0.0.0004/arm64_nasync_com.personal.pvzjs_1.0.0.0004.upk",
+          "file_name": "arm64_nasync_com.personal.pvzjs_1.0.0.0004.upk",
+          "size": 56156060,
+          "sha256": "e33512d17d84320a2b0886bbbb7074e99fbc1fcf8053b37779516601c5fc79f8"
         }
       ]
     },
