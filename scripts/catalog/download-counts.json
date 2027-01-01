@@ -431,10 +431,10 @@
     "assets": {
       "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 5,
       "amd64_nasync_com.personal.pvzjs_1.0.0.0004.upk": 2,
-      "amd64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 0,
+      "amd64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 2,
       "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 3,
       "arm64_nasync_com.personal.pvzjs_1.0.0.0004.upk": 2,
-      "arm64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 0
+      "arm64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 2
     },
     "baseline": 0
   },
@@ -627,12 +627,12 @@
   },
   "com.wushuo.anirss": {
     "assets": {
-      "amd64_nasync_com.wushuo.anirss_4.1.6.0040.upk": 1,
       "amd64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 2,
-      "arm64_nasync_com.wushuo.anirss_4.1.6.0040.upk": 3,
-      "arm64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 1
+      "amd64_nasync_com.wushuo.anirss_4.1.9.0042.upk": 0,
+      "arm64_nasync_com.wushuo.anirss_4.1.7.0041.upk": 1,
+      "arm64_nasync_com.wushuo.anirss_4.1.9.0042.upk": 0
     },
-    "baseline": 75
+    "baseline": 79
   },
   "com.xnkyn.p2peeproxy": {
     "assets": {
