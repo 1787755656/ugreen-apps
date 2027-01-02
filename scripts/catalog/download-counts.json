@@ -53,9 +53,9 @@
   "com.docker.adguardhome": {
     "assets": {
       "amd64_nasync_com.docker.adguardhome_1.0.2.0005.upk": 5,
-      "amd64_nasync_com.docker.adguardhome_1.0.3.0007.upk": 0,
+      "amd64_nasync_com.docker.adguardhome_1.0.3.0007.upk": 1,
       "arm64_nasync_com.docker.adguardhome_1.0.2.0005.upk": 4,
-      "arm64_nasync_com.docker.adguardhome_1.0.3.0007.upk": 0
+      "arm64_nasync_com.docker.adguardhome_1.0.3.0007.upk": 1
     },
     "baseline": 15
   },
@@ -157,7 +157,7 @@
   "com.personal.atou.frp": {
     "assets": {
       "amd64_nasync_com.personal.atou.frp_0.72.1.0004.upk": 1,
-      "amd64_nasync_com.personal.atou.frp_0.73.0.0005.upk": 2,
+      "amd64_nasync_com.personal.atou.frp_0.73.0.0005.upk": 3,
       "arm64_nasync_com.personal.atou.frp_0.72.1.0004.upk": 1,
       "arm64_nasync_com.personal.atou.frp_0.73.0.0005.upk": 1
     },
@@ -200,7 +200,7 @@
   },
   "com.personal.chromium": {
     "assets": {
-      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 47,
+      "amd64_nasync_com.personal.chromium_26.10.1.0001.upk": 49,
       "arm64_nasync_com.personal.chromium_26.10.1.0001.upk": 46
     },
     "baseline": 0
@@ -216,7 +216,7 @@
   },
   "com.personal.deenmusic": {
     "assets": {
-      "amd64_nasync_com.personal.deenmusic_0.11.0.0004.upk": 11,
+      "amd64_nasync_com.personal.deenmusic_0.11.0.0004.upk": 12,
       "amd64_nasync_com.personal.deenmusic_0.8.5.0020.upk": 4,
       "amd64_nasync_com.personal.deenmusic_0.8.6.0021.upk": 13,
       "arm64_nasync_com.personal.deenmusic_0.11.0.0004.upk": 32,
@@ -275,7 +275,7 @@
   },
   "com.personal.junyaoktv": {
     "assets": {
-      "amd64_nasync_com.personal.junyaoktv_1.0.0.0004.upk": 18,
+      "amd64_nasync_com.personal.junyaoktv_1.0.0.0004.upk": 19,
       "arm64_nasync_com.personal.junyaoktv_1.0.0.0004.upk": 17
     },
     "baseline": 0
@@ -342,7 +342,7 @@
   "com.personal.mook": {
     "assets": {
       "amd64_nasync_com.personal.mook_0.6.1.0007.upk": 7,
-      "amd64_nasync_com.personal.mook_0.6.2.0008.upk": 7,
+      "amd64_nasync_com.personal.mook_0.6.2.0008.upk": 8,
       "arm64_nasync_com.personal.mook_0.6.1.0007.upk": 5,
       "arm64_nasync_com.personal.mook_0.6.2.0008.upk": 1
     },
@@ -350,7 +350,7 @@
   },
   "com.personal.motrix": {
     "assets": {
-      "amd64_nasync_com.personal.motrix_2.0.9.0008.upk": 2,
+      "amd64_nasync_com.personal.motrix_2.0.9.0008.upk": 8,
       "arm64_nasync_com.personal.motrix_2.0.9.0008.upk": 2
     },
     "baseline": 0
@@ -431,7 +431,7 @@
     "assets": {
       "amd64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 5,
       "amd64_nasync_com.personal.pvzjs_1.0.0.0004.upk": 2,
-      "amd64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 2,
+      "amd64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 4,
       "arm64_nasync_com.personal.pvzjs_1.0.0.0003.upk": 3,
       "arm64_nasync_com.personal.pvzjs_1.0.0.0004.upk": 2,
       "arm64_nasync_com.personal.pvzjs_1.0.0.0005.upk": 2
@@ -519,7 +519,7 @@
   },
   "com.personal.ugnasclub.mobile": {
     "assets": {
-      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 53,
+      "amd64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 54,
       "arm64_nasync_com.personal.ugnasclub.mobile_1.0.0.0004.upk": 16
     },
     "baseline": 0
@@ -539,7 +539,7 @@
       "amd64_nasync_com.personal.ugstore_0.1.0.0031.upk": 15,
       "amd64_nasync_com.personal.ugstore_0.1.0.0032.upk": 26,
       "amd64_nasync_com.personal.ugstore_0.1.0.0034.upk": 15,
-      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 69,
+      "amd64_nasync_com.personal.ugstore_0.1.0.0035.upk": 72,
       "arm64_nasync_com.personal.ugstore_0.1.0.0028.upk": 7,
       "arm64_nasync_com.personal.ugstore_0.1.0.0029.upk": 3,
       "arm64_nasync_com.personal.ugstore_0.1.0.0030.upk": 5,
@@ -580,7 +580,7 @@
       "amd64_nasync_com.ponphil.litepan_0.5.7.0004.upk": 8,
       "amd64_nasync_com.ponphil.litepan_1.0.0.0005.upk": 3,
       "arm64_nasync_com.ponphil.litepan_0.5.7.0004.upk": 4,
-      "arm64_nasync_com.ponphil.litepan_1.0.0.0005.upk": 2
+      "arm64_nasync_com.ponphil.litepan_1.0.0.0005.upk": 3
     },
     "baseline": 2
   },
@@ -610,7 +610,7 @@
   "com.superng6.qbittorrent": {
     "assets": {
       "amd64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk": 2,
-      "amd64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk": 1,
+      "amd64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk": 2,
       "arm64_nasync_com.superng6.qbittorrent_5.3.1.0007.upk": 2,
       "arm64_nasync_com.superng6.qbittorrent_5.3.2.0008.upk": 1
     },
